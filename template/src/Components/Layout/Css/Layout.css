@@ -56,6 +56,61 @@
   padding: 28px;
 }
 
+/* Route change animation */
+
+.page-transition {
+  width: 100%;
+  animation: page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigation pending indicator */
+
+.navigation-progress {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  z-index: 200;
+  height: 2px;
+  background: linear-gradient(90deg, #367efd, #74a8ff);
+  transform-origin: left;
+  animation: navigation-progress-in 160ms ease-out 120ms both;
+}
+
+@keyframes navigation-progress-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+
+  .navigation-progress {
+    animation: none;
+  }
+}
+
 /* Responsive */
 
 @media (max-width: 768px) {
