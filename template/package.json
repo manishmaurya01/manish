@@ -1,7 +1,16 @@
 {
-  "name": "template",
+  "name": "nexora-admin-template",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "NEXORA — a premium React admin template with five dashboards, a theme customizer and a public landing page.",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "react",
+    "vite",
+    "admin",
+    "dashboard",
+    "template"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,11 +19,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
     "chart.js": "^4.6.2",
+    "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-chartjs-2": "^6.0.0",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-hook-form": "^7.92.0",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",

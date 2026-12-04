@@ -1,0 +1,455 @@
+/* ============================================================
+   NEXORA — Design Tokens
+   Single source of truth for colour, type, spacing and effects.
+============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand palette */
+  --primary: #367efd;
+  --primary-hover: #2469e8;
+  --primary-soft: color-mix(in srgb, var(--primary) 11%, transparent);
+  --primary-soft-strong: color-mix(in srgb, var(--primary) 20%, transparent);
+  --violet: #8b5cf6;
+  --aqua: #20beb8;
+  --sky: #6bcbfd;
+  --orchid: #de81f3;
+  --amber: #f5a623;
+  --coral: #ef6461;
+
+  /* Surfaces */
+  --bg: #f5f7fb;
+  --bg-soft: #eef2f9;
+  --surface: #ffffff;
+  --surface-2: #f9fafd;
+  --surface-3: #f1f4fa;
+  --elevated: #ffffff;
+  --navy: #101636;
+  --navy-2: #182343;
+  --dark-bg: #080d1f;
+  --dark-surface: #101636;
+  --dark-elevated: #182343;
+
+  /* Text */
+  --text: #101636;
+  --text-2: #3b4767;
+  --muted: #8791a8;
+  --muted-2: #aab5d0;
+  --inverse: #ffffff;
+
+  /* Lines */
+  --border: #e9edf5;
+  --border-strong: #dbe2ef;
+  --border-dark: #293657;
+
+  /* Status */
+  --success: #16b8a6;
+  --success-soft: rgba(22, 184, 166, 0.12);
+  --warning: #e79b21;
+  --warning-soft: rgba(231, 155, 33, 0.13);
+  --danger: #e85d5a;
+  --danger-soft: rgba(232, 93, 90, 0.12);
+  --info: #3d8bfd;
+  --info-soft: rgba(61, 139, 253, 0.12);
+
+  /* Charts */
+  --chart-1: #367efd;
+  --chart-2: #8b5cf6;
+  --chart-3: #20beb8;
+  --chart-4: #de81f3;
+  --chart-5: #f5a623;
+  --chart-6: #ef6461;
+  --chart-7: #6bcbfd;
+  --chart-grid: rgba(135, 145, 168, 0.16);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Code", monospace;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(16, 22, 54, 0.05);
+  --shadow-sm: 0 4px 12px rgba(16, 22, 54, 0.06);
+  --shadow-md: 0 12px 32px rgba(16, 22, 54, 0.08);
+  --shadow-lg: 0 28px 70px rgba(8, 13, 31, 0.16);
+  --shadow-primary: 0 12px 28px color-mix(in srgb, var(--primary) 32%, transparent);
+
+  /* Layout */
+  --sidebar-w: 268px;
+  --sidebar-w-collapsed: 86px;
+  --topbar-h: 76px;
+  --content-max: 1640px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed: 220ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #080d1f;
+  --bg-soft: #0b1226;
+  --surface: #101636;
+  --surface-2: #0d142b;
+  --surface-3: #16203e;
+  --elevated: #182343;
+
+  --text: #ffffff;
+  --text-2: #d7deee;
+  --muted: #aab5d0;
+  --muted-2: #7d89a8;
+
+  --border: #293657;
+  --border-strong: #344367;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.45);
+
+  --chart-grid: rgba(170, 181, 208, 0.14);
+}
+
+/* Font-size preference */
+html {
+  font-size: 16px;
+}
+html[data-font-size="small"] {
+  font-size: 14.5px;
+}
+html[data-font-size="large"] {
+  font-size: 17.5px;
+}
+
+/* ============================================================
+   Reset + base
+============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+
+/* ============================================================
+   Utility primitives
+============================================================ */
+
+.muted {
+  color: var(--muted);
+}
+.text-sm {
+  font-size: 0.8125rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+}
+.text-lg {
+  font-size: 1.0625rem;
+}
+.fw-600 {
+  font-weight: 600;
+}
+.fw-700 {
+  font-weight: 700;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+.center {
+  text-align: center;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.w-full {
+  width: 100%;
+}
+.relative {
+  position: relative;
+}
+.flex {
+  display: flex;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.grid {
+  display: grid;
+}
+.items-center {
+  align-items: center;
+}
+.items-start {
+  align-items: flex-start;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-center {
+  justify-content: center;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.gap-4 {
+  gap: 4px;
+}
+.gap-6 {
+  gap: 6px;
+}
+.gap-8 {
+  gap: 8px;
+}
+.gap-10 {
+  gap: 10px;
+}
+.gap-12 {
+  gap: 12px;
+}
+.gap-16 {
+  gap: 16px;
+}
+.gap-20 {
+  gap: 20px;
+}
+.gap-24 {
+  gap: 24px;
+}
+.mt-4 {
+  margin-top: 4px;
+}
+.mt-8 {
+  margin-top: 8px;
+}
+.mt-12 {
+  margin-top: 12px;
+}
+.mt-16 {
+  margin-top: 16px;
+}
+.mt-20 {
+  margin-top: 20px;
+}
+.mt-24 {
+  margin-top: 24px;
+}
+.mb-8 {
+  margin-bottom: 8px;
+}
+.mb-16 {
+  margin-bottom: 16px;
+}
+.mb-24 {
+  margin-bottom: 24px;
+}
+.ml-auto {
+  margin-left: auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Standard responsive grids */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.grid-2-1 {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.grid-1-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px;
+}
+.span-2 {
+  grid-column: span 2;
+}
+.span-3 {
+  grid-column: span 3;
+}
+
+@media (max-width: 1200px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-2-1,
+  .grid-1-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .grid-4,
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .span-2,
+  .span-3 {
+    grid-column: auto;
+  }
+}
+
+/* Page-entry animation (respects reduced motion) */
+.page-enter {
+  animation: page-enter 300ms var(--ease) both;
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

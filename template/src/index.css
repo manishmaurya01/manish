@@ -1,5 +1,10 @@
-* {
-  margin: 0;
-  padding: 0;
-  boxsizing: border-box;
-}
+/* ============================================================
+   NEXORA — global stylesheet entry
+============================================================ */
+
+@import "./styles/variables.css";
+@import "./styles/global.css";
+@import "./styles/admin.css";
+@import "./styles/pages.css";
+@import "./styles/auth.css";
+@import "./styles/landing.css";
