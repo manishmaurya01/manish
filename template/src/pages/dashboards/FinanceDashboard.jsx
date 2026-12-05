@@ -120,13 +120,13 @@ export default function FinanceDashboard() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {finance.stats.map((stat, index) => (
           <StatCard key={stat.label} {...stat} icon={icons[index]} />
         ))}
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <ChartCard
           title="Cash flow"
           subtitle="Monthly inflow and outflow across the year"
@@ -149,7 +149,7 @@ export default function FinanceDashboard() {
         />
       </div>
 
-      <div className="grid-2 mb-24">
+      <div className="grid-2 mb-16">
         <ChartCard
           title="Income vs expenses"
           subtitle="Last six months"
@@ -193,7 +193,7 @@ export default function FinanceDashboard() {
         />
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <Card>
           <CardHeader
             title="Recent transactions"

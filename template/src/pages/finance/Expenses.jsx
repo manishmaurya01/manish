@@ -97,7 +97,7 @@ export default function Expenses() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {[
           { label: "Total spend", value: money(totals.total), tone: "primary" },
           { label: "Awaiting approval", value: money(totals.pending), tone: "amber" },
@@ -111,7 +111,7 @@ export default function Expenses() {
         ))}
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <div className="card card-pad">
           <DataTable
             columns={columns}

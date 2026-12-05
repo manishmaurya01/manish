@@ -67,13 +67,13 @@ export default function ProjectsDashboard() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {projects.stats.map((stat, index) => (
           <StatCard key={stat.label} {...stat} icon={icons[index]} />
         ))}
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <Card>
           <CardHeader
             title="Project progress"
@@ -116,7 +116,7 @@ export default function ProjectsDashboard() {
         />
       </div>
 
-      <div className="grid-2 mb-24">
+      <div className="grid-2 mb-16">
         <ChartCard
           title="Team throughput"
           subtitle="Assigned versus completed tasks per member"
@@ -151,7 +151,7 @@ export default function ProjectsDashboard() {
         </Card>
       </div>
 
-      <Card className="mb-24">
+      <Card className="mb-16">
         <CardHeader
           title="Delivery timeline"
           subtitle="Sprint 24 roadmap · December 2026"

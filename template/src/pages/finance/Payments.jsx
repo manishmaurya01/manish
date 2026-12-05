@@ -68,7 +68,7 @@ export default function Payments() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {[
           { label: "Received", value: money(completed.reduce((sum, item) => sum + item.amount, 0)), icon: Wallet, tone: "aqua" },
           { label: "Payments", value: payments.length, icon: CreditCard, tone: "primary" },
@@ -85,7 +85,7 @@ export default function Payments() {
         })}
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <div className="card card-pad">
           <DataTable
             columns={columns}

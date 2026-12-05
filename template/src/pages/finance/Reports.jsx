@@ -79,7 +79,7 @@ export default function Reports() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {[
           ["Revenue", "$482,640", "+9.8%", "primary"],
           ["Gross profit", "$318,400", "+12.4%", "aqua"],
@@ -102,7 +102,7 @@ export default function Reports() {
         ))}
       </div>
 
-      <div className="grid-2 mb-24">
+      <div className="grid-2 mb-16">
         <ChartCard
           title="Revenue vs expenses"
           subtitle={`${range} · monthly totals in thousands`}
@@ -123,7 +123,7 @@ export default function Reports() {
         />
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <Card>
           <CardHeader title="Profit & loss summary" subtitle="Current period" action={<Badge tone="primary">USD</Badge>} />
           <div className="card-body">

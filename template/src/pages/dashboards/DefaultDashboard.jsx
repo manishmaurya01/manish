@@ -104,13 +104,13 @@ export default function DefaultDashboard() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {overview.stats.map((stat, index) => (
           <StatCard key={stat.label} {...stat} icon={icons[index]} />
         ))}
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <ChartCard
           title="Revenue overview"
           subtitle="Monthly recurring revenue compared with last year"
@@ -138,7 +138,7 @@ export default function DefaultDashboard() {
         />
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <ChartCard
           title="User growth"
           subtitle="New vs returning users this week"
@@ -182,7 +182,7 @@ export default function DefaultDashboard() {
         </Card>
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <Card>
           <CardHeader
             title="Recent transactions"
@@ -257,7 +257,7 @@ export default function DefaultDashboard() {
         </Card>
       </div>
 
-      <div className="grid-2">
+      <div className="grid-2 mb-16">
         <Card>
           <CardHeader
             title="Geographic analytics"

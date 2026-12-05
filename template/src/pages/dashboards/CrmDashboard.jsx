@@ -100,13 +100,13 @@ export default function CrmDashboard() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {crm.stats.map((stat, index) => (
           <StatCard key={stat.label} {...stat} icon={icons[index]} />
         ))}
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <ChartCard
           title="Sales performance"
           subtitle="Team revenue against quarterly target"
@@ -149,7 +149,7 @@ export default function CrmDashboard() {
         </Card>
       </div>
 
-      <div className="grid-2 mb-24">
+      <div className="grid-2 mb-16">
         <ChartCard
           title="Customer acquisition"
           subtitle="New versus churned customers"
@@ -171,7 +171,7 @@ export default function CrmDashboard() {
         />
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <Card>
           <CardHeader
             title="Follow-ups due"

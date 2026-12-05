@@ -159,7 +159,7 @@ export default function Cards() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         <div className="card card-pad">
           <span className="stat-icon">
             <CreditCard size={16} strokeWidth={2} />
@@ -198,7 +198,7 @@ export default function Cards() {
         </div>
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <div className="card card-pad">
           <CardHeader
             title="Cards"

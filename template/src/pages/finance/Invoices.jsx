@@ -74,7 +74,7 @@ export default function Invoices() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {[
           { label: "Total invoiced", value: money(invoices.reduce((sum, invoice) => sum + invoice.amount, 0)), tone: "primary" },
           { label: "Paid", value: money(invoices.filter((invoice) => invoice.status === "Paid").reduce((sum, invoice) => sum + invoice.amount, 0)), tone: "aqua" },
@@ -106,7 +106,7 @@ export default function Invoices() {
         />
       </div>
 
-      <div className="grid-2 mt-24">
+      <div className="grid-2 mt-16">
         <Card>
           <CardHeader title="Outstanding invoices" subtitle="Follow up in order of age" action={<Badge tone="warning">{outstanding.length} open</Badge>} />
           <div className="card-body">

@@ -97,13 +97,13 @@ export default function EcommerceDashboard() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {ecommerce.stats.map((stat, index) => (
           <StatCard key={stat.label} {...stat} icon={statIcons[index]} />
         ))}
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <ChartCard
           title="Sales overview"
           subtitle="Revenue and order volume across the last eight weeks"
@@ -137,7 +137,7 @@ export default function EcommerceDashboard() {
         />
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <Card>
           <CardHeader
             title="Top products"
@@ -230,7 +230,7 @@ export default function EcommerceDashboard() {
         </Card>
       </div>
 
-      <div className="grid-2 mb-24">
+      <div className="grid-2 mb-16">
         <ChartCard
           title="Weekly order outcome"
           subtitle="Completed vs cancelled orders"

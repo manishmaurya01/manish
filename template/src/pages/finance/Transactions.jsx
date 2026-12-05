@@ -72,7 +72,7 @@ export default function Transactions() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         {[
           { label: "Total income", value: money(totals.income), tone: "aqua" },
           { label: "Total expenses", value: money(totals.expense), tone: "coral" },
@@ -109,7 +109,7 @@ export default function Transactions() {
         />
       </div>
 
-      <div className="grid-2 mt-24">
+      <div className="grid-2 mt-16">
         <Card>
           <CardHeader title="Account balances" subtitle="Connected accounts" action={<Badge tone="success">Synced</Badge>} />
           <div className="card-body">

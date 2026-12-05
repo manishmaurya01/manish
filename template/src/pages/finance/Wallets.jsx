@@ -61,7 +61,7 @@ export default function Wallets() {
         }
       />
 
-      <div className="grid-4 mb-24">
+      <div className="grid-4 mb-16">
         <div className="card card-pad">
           <span className="stat-icon">
             <Wallet size={16} strokeWidth={2} />
@@ -100,7 +100,7 @@ export default function Wallets() {
         </div>
       </div>
 
-      <div className="grid-2-1 mb-24">
+      <div className="grid-2-1 mb-16">
         <div className="card card-pad">
           <CardHeader
             title="Wallets"
@@ -127,7 +127,7 @@ export default function Wallets() {
         />
       </div>
 
-      <div className="card card-pad mt-24">
+      <div className="card card-pad mt-16">
         <CardHeader
           title="Bank accounts"
           subtitle="Connected banking accounts"
@@ -142,7 +142,7 @@ export default function Wallets() {
         </div>
       </div>
 
-      <div className="grid-2 mt-24">
+      <div className="grid-2 mt-16">
         <div className="card card-pad">
           <CardHeader title="Recent UPI payments" subtitle="GPay · PhonePe · Paytm" />
           <div className="card-body">
