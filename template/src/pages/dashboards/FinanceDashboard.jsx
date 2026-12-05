@@ -27,7 +27,7 @@ const cashFlowData = {
     {
       label: "Inflow",
       data: finance.cashFlow.inflow,
-      borderColor: "#20beb8",
+      borderColor: "var(--aqua)",
       backgroundColor: (context) => {
         const { chart } = context;
         const { ctx, chartArea } = chart;
@@ -46,8 +46,8 @@ const cashFlowData = {
     {
       label: "Outflow",
       data: finance.cashFlow.outflow,
-      borderColor: "#ef6461",
-      backgroundColor: "rgba(239,100,97,0.06)",
+      borderColor: "var(--error)",
+      backgroundColor: "rgba(220, 38, 38, 0.06)",
       fill: true,
       tension: 0.4,
       pointRadius: 0,
@@ -63,21 +63,37 @@ const incomeExpenseData = {
     {
       label: "Income",
       data: finance.incomeExpense.income,
-      backgroundColor: "#367efd",
+      backgroundColor: "var(--primary)",
       borderRadius: 5,
       maxBarThickness: 22,
     },
     {
       label: "Expenses",
       data: finance.incomeExpense.expenses,
-      backgroundColor: "rgba(239,100,97,0.55)",
+      backgroundColor: "rgba(220, 38, 38, 0.55)",
       borderRadius: 5,
       maxBarThickness: 22,
     },
   ],
 };
 
-const money = (value) => `$${value.toLocaleString()}`;
+const money = (value) => `₹${value.toLocaleString()}`;
+
+const chartOptions = {
+  scales: {
+    x: {
+      grid: { display: false },
+      border: { display: false },
+      ticks: { color: "var(--muted)" },
+    },
+    y: {
+      beginAtZero: true,
+      border: { display: false },
+      grid: { color: "rgba(120, 113, 108, 0.14)" },
+      ticks: { color: "var(--muted)", callback: (v) => `₹${v}k` },
+    },
+  },
+};
 
 export default function FinanceDashboard() {
   return (
@@ -89,7 +105,7 @@ export default function FinanceDashboard() {
         actions={
           <>
             <button type="button" className="btn btn-outline btn-sm">
-              <CalendarDays size={15} /> FY 2026
+              <CalendarDays size={16} /> FY 2026
             </button>
             <Button
               size="sm"
@@ -118,7 +134,7 @@ export default function FinanceDashboard() {
           showLegend
           height="lg"
           action={<Badge tone="success" dot>Positive</Badge>}
-          options={{ scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: "#8791a8" } }, y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(135,145,168,0.14)" }, ticks: { color: "#8791a8", callback: (v) => `$${v}k` } } } }}
+          options={chartOptions}
         />
 
         <DonutCard
@@ -126,8 +142,8 @@ export default function FinanceDashboard() {
           subtitle="Share of total operating expenses"
           labels={finance.expenseCategories.labels}
           values={finance.expenseCategories.values}
-          colors={["#367efd", "#8b5cf6", "#20beb8", "#f5a623", "#ef6461"]}
-          centerValue="$64.3k"
+          colors={["var(--primary)", "var(--violet)", "var(--aqua)", "var(--amber)", "var(--error)"]}
+          centerValue={money(64300)}
           centerLabel="This month"
           height={220}
         />
@@ -141,7 +157,7 @@ export default function FinanceDashboard() {
           data={incomeExpenseData}
           showLegend
           height="md"
-          options={{ scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: "#8791a8" } }, y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(135,145,168,0.14)" }, ticks: { color: "#8791a8", callback: (v) => `$${v}k` } } } }}
+          options={chartOptions}
         />
 
         <ChartCard
@@ -153,7 +169,7 @@ export default function FinanceDashboard() {
               {
                 label: "Profit",
                 data: finance.trend.profit,
-                borderColor: "#367efd",
+                borderColor: "var(--primary)",
                 tension: 0.4,
                 pointRadius: 0,
                 fill: false,
@@ -162,7 +178,7 @@ export default function FinanceDashboard() {
               {
                 label: "Forecast",
                 data: finance.trend.forecast,
-                borderColor: "#8b5cf6",
+                borderColor: "var(--violet)",
                 borderDash: [5, 4],
                 tension: 0.4,
                 pointRadius: 0,
@@ -173,7 +189,7 @@ export default function FinanceDashboard() {
           }}
           showLegend
           height="md"
-          options={{ scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: "#8791a8" } }, y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(135,145,168,0.14)" }, ticks: { color: "#8791a8", callback: (v) => `$${v}k` } } } }}
+          options={chartOptions}
         />
       </div>
 
@@ -197,7 +213,7 @@ export default function FinanceDashboard() {
                     <th>Category</th>
                     <th>Date</th>
                     <th>Status</th>
-                    <th style={{ textAlign: "right" }}>Amount</th>
+                    <th className="text-right">Amount</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -206,7 +222,7 @@ export default function FinanceDashboard() {
                       <td>
                         <div className="table-cell">
                           <span className={`tx-icon ${transaction.type === "Income" ? "income" : "expense"}`}>
-                            {transaction.type === "Income" ? <ArrowDownLeft size={15} /> : <ArrowUpRight size={15} />}
+                            {transaction.type === "Income" ? <ArrowDownLeft size={16} /> : <ArrowUpRight size={16} />}
                           </span>
                           <div>
                             <div className="strong">{transaction.name}</div>
@@ -219,8 +235,8 @@ export default function FinanceDashboard() {
                       <td>
                         <Badge tone={statusTone(transaction.status)} dot>{transaction.status}</Badge>
                       </td>
-                      <td style={{ textAlign: "right" }} className={transaction.type === "Income" ? "amount-pos" : "amount-neg"}>
-                        {transaction.type === "Income" ? "+" : "−"}${transaction.amount.toLocaleString()}
+                      <td className={`text-right ${transaction.type === "Income" ? "amount-pos" : "amount-neg"}`}>
+                        {transaction.type === "Income" ? "+" : "−"}{money(transaction.amount)}
                       </td>
                     </tr>
                   ))}
@@ -241,7 +257,7 @@ export default function FinanceDashboard() {
                       <div className="text-sm fw-700">{payment.name}</div>
                       <div className="text-xs muted">{payment.due}</div>
                     </div>
-                    <div style={{ textAlign: "right" }}>
+                    <div className="text-right">
                       <div className="text-sm fw-700">{payment.amount}</div>
                       <Badge tone={statusTone(payment.status)}>{payment.status}</Badge>
                     </div>

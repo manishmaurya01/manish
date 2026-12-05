@@ -37,7 +37,7 @@ export default function UpiPayments() {
               className="btn btn-outline btn-sm"
               onClick={() => showToast.success("UPI reconciled", { description: "All UPI payments matched (demo)." })}
             >
-              <RefreshCw size={15} /> Reconcile
+              <RefreshCw size={16} strokeWidth={2} /> Reconcile
             </button>
             <Button size="sm" icon={Download} onClick={() => showToast.success("UPI report exported", { description: "A demo CSV was generated." })}>Export</Button>
           </>
@@ -45,40 +45,40 @@ export default function UpiPayments() {
       />
 
       <div className="grid-4 mb-24">
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon primary">
-            <Send size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Send size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{money(totalVolume)}</strong>
-            <span>Total UPI volume</span>
+            <span className="text-xs muted">Total UPI volume</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon success">
-            <CheckCircle2 size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <CheckCircle2 size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{money(completedVolume)}</strong>
-            <span>Completed volume</span>
+            <span className="text-xs muted">Completed volume</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon aqua">
-            <CheckCircle2 size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <CheckCircle2 size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{successRate}%</strong>
-            <span>Success rate</span>
+            <span className="text-xs muted">Success rate</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon danger">
-            <AlertCircle size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <AlertCircle size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{failed}</strong>
-            <span>Failed payments</span>
+            <span className="text-xs muted">Failed payments</span>
           </div>
         </div>
       </div>
@@ -103,7 +103,7 @@ export default function UpiPayments() {
           subtitle="Completed volume share"
           labels={Object.keys(methodVolume)}
           values={Object.values(methodVolume)}
-          colors={["#367efd", "#8b5cf6", "#20beb8"]}
+          colors={["var(--primary)", "var(--success)", "var(--info)"]}
           centerValue={money(completedVolume)}
           centerLabel="Completed"
         />
@@ -118,7 +118,7 @@ export default function UpiPayments() {
                 key: "customer",
                 label: "Customer",
                 render: (row) => (
-                  <div className="table-cell">
+                  <div className="table-cell min-w-0">
                     <div className="text-sm fw-700">{row.customer}</div>
                     <div className="text-xs muted">{row.vpa} · {row.method}</div>
                   </div>

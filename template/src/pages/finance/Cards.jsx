@@ -151,7 +151,7 @@ export default function Cards() {
               className="btn btn-outline btn-sm"
               onClick={() => showToast.success("Cards refreshed", { description: "All card balances synced (demo)." })}
             >
-              <RefreshCw size={15} /> Refresh
+              <RefreshCw size={16} /> Refresh
             </button>
             <Button size="sm" icon={Download} onClick={() => showToast.success("Card report exported", { description: "A demo CSV was generated." })}>Export</Button>
             <Button size="sm" icon={Plus} onClick={() => setOpenAdd(true)}>Add card</Button>
@@ -160,40 +160,40 @@ export default function Cards() {
       />
 
       <div className="grid-4 mb-24">
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon primary">
-            <CreditCard size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <CreditCard size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{cardList.length}</strong>
-            <span>Cards issued</span>
+            <span className="text-xs muted">Cards issued</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon aqua">
-            <Wallet size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Wallet size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{money(totalLimit)}</strong>
-            <span>Total limit</span>
+            <span className="text-xs muted">Total limit</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon violet">
-            <Wallet size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Wallet size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{money(totalSpent)}</strong>
-            <span>Total spent</span>
+            <span className="text-xs muted">Total spent</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon success">
-            <CreditCard size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <CreditCard size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{activeCards}</strong>
-            <span>Active cards</span>
+            <span className="text-xs muted">Active cards</span>
           </div>
         </div>
       </div>
@@ -221,7 +221,7 @@ export default function Cards() {
         <div className="card card-pad">
           <CardHeader title="Quick actions" subtitle="Manage cards" />
           <div className="card-body">
-            <div className="stack gap-10">
+            <div className="stack gap-8">
               <Button size="sm" icon={Plus} onClick={() => setOpenAdd(true)}>
                 Issue new card
               </Button>
@@ -282,7 +282,7 @@ export default function Cards() {
               Cancel
             </button>
             <button type="submit" form="add-card-form" className="btn">
-              <Plus size={15} /> Issue card
+              <Plus size={16} /> Issue card
             </button>
           </>
         }

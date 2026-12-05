@@ -26,7 +26,7 @@ export default function Wallets() {
       key: "customer",
       label: "Customer",
       render: (row) => (
-        <div className="table-cell">
+        <div className="table-cell min-w-0">
           <div className="text-sm fw-700">{row.customer}</div>
           <div className="text-xs muted">{row.vpa} · {row.method}</div>
         </div>
@@ -54,7 +54,7 @@ export default function Wallets() {
               className="btn btn-outline btn-sm"
               onClick={() => showToast.success("Wallets reconciled", { description: "All wallet balances matched (demo)." })}
             >
-              <Send size={15} /> Reconcile
+              <Send size={16} /> Reconcile
             </button>
             <Button size="sm" icon={Download} onClick={() => showToast.success("Statement exported", { description: "A demo CSV was generated." })}>Export</Button>
           </>
@@ -62,40 +62,40 @@ export default function Wallets() {
       />
 
       <div className="grid-4 mb-24">
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon primary">
-            <Wallet size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Wallet size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{money(totalBalance)}</strong>
-            <span>Wallet balance</span>
+            <span className="text-xs muted">Wallet balance</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon aqua">
-            <Banknote size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Banknote size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{money(totalBank)}</strong>
-            <span>Bank balances</span>
+            <span className="text-xs muted">Bank balances</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon violet">
-            <Send size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Send size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{money(upiVolume)}</strong>
-            <span>UPI volume (completed)</span>
+            <span className="text-xs muted">UPI volume (completed)</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon primary">
-            <TrendingUp size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <TrendingUp size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{wallets.length + bankAccounts.length}</strong>
-            <span>Connected accounts</span>
+            <span className="text-xs muted">Connected accounts</span>
           </div>
         </div>
       </div>
@@ -121,13 +121,13 @@ export default function Wallets() {
           subtitle="Share of completed UPI volume"
           labels={["GPay", "PhonePe", "Paytm"]}
           values={[42, 38, 20]}
-          colors={["#367efd", "#8b5cf6", "#20beb8"]}
+          colors={["var(--primary)", "var(--success)", "var(--info)"]}
           centerValue={money(upiVolume)}
           centerLabel="This week"
         />
       </div>
 
-      <div className="card card-pad">
+      <div className="card card-pad mt-24">
         <CardHeader
           title="Bank accounts"
           subtitle="Connected banking accounts"
@@ -148,18 +148,7 @@ export default function Wallets() {
           <div className="card-body">
             <div className="stack">
               {upiPayments.slice(0, 6).map((payment) => (
-                <div key={payment.id} className="list-row">
-                  <span className={`stat-icon ${payment.tone} sm`}>
-                    <Send size={13} strokeWidth={2} />
-                  </span>
-                  <div className="list-main" style={{ minWidth: 0 }}>
-                    <strong>{payment.customer}</strong>
-                    <small>{payment.vpa} · {payment.method}</small>
-                  </div>
-                  <span className="text-xs muted">{payment.date}</span>
-                  <Badge tone={statusTone(payment.status)} dot>{payment.status}</Badge>
-                  <strong className="text-sm">{money(payment.amount)}</strong>
-                </div>
+                <UpiTransactionRow key={payment.id} payment={payment} />
               ))}
             </div>
           </div>

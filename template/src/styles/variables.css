@@ -71,20 +71,17 @@
   --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
   --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Code", monospace;
 
-  /* Radii */
-  --radius-xs: 10px;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
+  /* Radii — strict 3-value system, no random radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
 
-  /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(20, 26, 51, 0.04);
-  --shadow-sm: 0 8px 24px rgba(79, 109, 245, 0.08), 0 2px 6px rgba(20, 26, 51, 0.04);
-  --shadow-md: 0 18px 44px rgba(79, 109, 245, 0.12), 0 4px 12px rgba(20, 26, 51, 0.05);
-  --shadow-lg: 0 30px 80px rgba(9, 14, 36, 0.18);
-  --shadow-primary: 0 14px 34px color-mix(in srgb, var(--primary) 34%, transparent);
+  /* Elevation — subtle, only two real levels */
+  --shadow-xs: 0 1px 3px rgba(20, 26, 51, 0.08);
+  --shadow-sm: 0 4px 12px rgba(20, 26, 51, 0.06);
+  --shadow-md: 0 10px 24px rgba(20, 26, 51, 0.08);
+  --shadow-primary: 0 10px 24px color-mix(in srgb, var(--primary) 25%, transparent);
 
   /* Layout */
   --sidebar-w: 272px;
@@ -360,6 +357,18 @@ table {
 .ml-auto {
   margin-left: auto;
 }
+
+/* Tone color utilities — consistent text/icon colors */
+.tone-primary { color: var(--primary); }
+.tone-success { color: var(--success); }
+.tone-error { color: var(--error); }
+.tone-warning { color: var(--warning); }
+.tone-info { color: var(--info); }
+
+/* Layout helpers */
+.text-right { text-align: right; }
+.min-w-0 { min-width: 0; }
+
 .sr-only {
   position: absolute;
   width: 1px;

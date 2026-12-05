@@ -67,7 +67,7 @@ export default function Loans() {
               className="btn btn-outline btn-sm"
               onClick={() => showToast.success("Loan book refreshed", { description: "All loan statuses synced (demo)." })}
             >
-              <Clock size={15} /> Refresh
+              <Clock size={16} strokeWidth={2} /> Refresh
             </button>
             <Button size="sm" icon={Download} onClick={() => showToast.success("Loan report exported", { description: "A demo CSV was generated." })}>Export</Button>
           </>
@@ -75,40 +75,40 @@ export default function Loans() {
       />
 
       <div className="grid-4 mb-24">
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon primary">
-            <Landmark size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Landmark size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{money(totalSanctioned)}</strong>
-            <span>Sanctioned amount</span>
+            <span className="text-xs muted">Sanctioned amount</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon aqua">
-            <Banknote size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Banknote size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{activeLoans}</strong>
-            <span>Active loans</span>
+            <span className="text-xs muted">Active loans</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon violet">
-            <Clock size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Clock size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{pendingLoans}</strong>
-            <span>Pending / review</span>
+            <span className="text-xs muted">Pending / review</span>
           </div>
         </div>
-        <div className="mini-stat card card-pad">
-          <span className="stat-icon coral">
-            <Banknote size={19} />
+        <div className="card card-pad">
+          <span className="stat-icon">
+            <Banknote size={16} strokeWidth={2} />
           </span>
           <div>
             <strong>{money(totalEmi)}</strong>
-            <span>Monthly EMI total</span>
+            <span className="text-xs muted">Monthly EMI total</span>
           </div>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function Loans() {
           subtitle="Share of loan book by status"
           labels={["Approved / Active", "Pending", "In Review"]}
           values={[activeLoans, pendingLoans, Math.max(0, loans.length - activeLoans - pendingLoans)]}
-          colors={["#20beb8", "#f5a623", "#8b5cf6"]}
+          colors={["var(--success)", "var(--warning)", "var(--violet)"]}
           centerValue={`${Math.round((activeLoans / loans.length) * 100)}%`}
           centerLabel="Active"
         />
