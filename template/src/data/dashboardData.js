@@ -625,10 +625,11 @@ export const bankAccounts = [
 ];
 
 export const cards = [
-  { id: "CRD-001", name: "Corporate Visa", last4: "4242", holder: "Nexora Inc.", type: "Corporate", limit: 50000, spent: 18420, available: 31580, status: "Active", tone: "violet" },
-  { id: "CRD-002", name: "Ops Mastercard", last4: "8841", holder: "Jamie Park", type: "Business", limit: 25000, spent: 9260, available: 15740, status: "Active", tone: "aqua" },
-  { id: "CRD-003", name: "Virtual Visa", last4: "1009", holder: "Finance Team", type: "Virtual", limit: 10000, spent: 2140, available: 7860, status: "Active", tone: "primary" },
-  { id: "CRD-004", name: "Travel Card", last4: "7720", holder: "Demi Wilkinson", type: "Prepaid", limit: 5000, spent: 3200, available: 1800, status: "Blocked", tone: "coral" },
+  { id: "CRD-001", name: "Corporate Visa", last4: "4242", holder: "Nexora Inc.", type: "Corporate", network: "Visa", limit: 50000, spent: 18420, available: 31580, status: "Active", tone: "violet" },
+  { id: "CRD-002", name: "Ops Mastercard", last4: "8841", holder: "Jamie Park", type: "Business", network: "Mastercard", limit: 25000, spent: 9260, available: 15740, status: "Active", tone: "aqua" },
+  { id: "CRD-003", name: "Virtual Visa", last4: "1009", holder: "Finance Team", type: "Virtual", network: "Visa", limit: 10000, spent: 2140, available: 7860, status: "Active", tone: "primary" },
+  { id: "CRD-004", name: "Travel RuPay", last4: "7720", holder: "Demi Wilkinson", type: "Prepaid", network: "RuPay", limit: 5000, spent: 3200, available: 1800, status: "Blocked", tone: "coral" },
+  { id: "CRD-005", name: "Business Amex", last4: "3005", holder: "Alex Morgan", type: "Business", network: "Amex", limit: 40000, spent: 12400, available: 27600, status: "Active", tone: "amber" },
 ];
 
 export const loans = [

@@ -4,13 +4,14 @@ import Badge from "../ui/Badge";
 /**
  * Reusable credit/debit card widget.
  */
-export default function CardWidget({ card, compact = false }) {
+export default function CardWidget({ card, compact = false, onRemove, onAddPayment }) {
   const {
     id,
     name,
     last4,
     holder,
     type,
+    network,
     limit,
     spent,
     available,
@@ -19,6 +20,16 @@ export default function CardWidget({ card, compact = false }) {
   } = card;
   const usedPercent = limit ? Math.round((spent / limit) * 100) : 0;
   const isActive = status === "Active";
+
+  const handleRemove = (e) => {
+    e.stopPropagation();
+    if (onRemove) onRemove(id);
+  };
+
+  const handleAddPayment = (e) => {
+    e.stopPropagation();
+    if (onAddPayment) onAddPayment(id);
+  };
 
   return (
     <div
@@ -32,12 +43,24 @@ export default function CardWidget({ card, compact = false }) {
           </span>
           <div>
             <div className="text-sm fw-700">{name}</div>
-            <div className="text-xs muted">{type} card</div>
+            <div className="text-xs muted flex items-center gap-4">
+              <Badge tone={tone}>{network}</Badge>
+              <span>{type} card</span>
+            </div>
           </div>
         </div>
-        <Badge tone={isActive ? "success" : "danger"}>
-          {isActive ? "Active" : "Blocked"}
-        </Badge>
+        <div className="flex items-center gap-6">
+          <Badge tone={isActive ? "success" : "danger"}>
+            {isActive ? "Active" : "Blocked"}
+          </Badge>
+          {onRemove ? (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={handleRemove} title="Remove card">
+              <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "26px", height: "26px", borderRadius: "6px", background: "var(--surface-3)" }}>
+                <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+              </span>
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <div className="card-body mb-12">
@@ -81,9 +104,19 @@ export default function CardWidget({ card, compact = false }) {
           <Wallet size={13} />
           <span>Available to spend</span>
         </div>
-        <span className={`stat-icon ${isActive ? "success" : "danger"}`}>
-          <Lock size={13} strokeWidth={2} />
-        </span>
+        <div className="flex items-center gap-6">
+          <span className={`stat-icon ${isActive ? "success" : "danger"}`}>
+            <Lock size={13} strokeWidth={2} />
+          </span>
+          {onAddPayment ? (
+            <button type="button" className="btn btn-soft btn-sm" onClick={handleAddPayment}>
+              <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
+                <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                Add payment
+              </span>
+            </button>
+          ) : null}
+        </div>
       </div>
     </div>
   );
