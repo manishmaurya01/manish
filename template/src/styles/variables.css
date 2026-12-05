@@ -55,15 +55,15 @@
   --info: #3b82f6;
   --info-soft: rgba(59, 130, 246, 0.12);
 
-  /* Charts */
-  --chart-1: #4f6df5;
-  --chart-2: #7c5cff;
-  --chart-3: #14b8a6;
-  --chart-4: #fb7185;
-  --chart-5: #f59e0b;
-  --chart-6: #38bdf8;
-  --chart-7: #84cc16;
-  --chart-grid: rgba(122, 135, 163, 0.16);
+  /* Charts — distinct, high-contrast colors */
+  --chart-1: #367efd;
+  --chart-2: #8b5cf6;
+  --chart-3: #20beb8;
+  --chart-4: #f5a623;
+  --chart-5: #ef6461;
+  --chart-6: #a855f7;
+  --chart-7: #10b981;
+  --chart-grid: rgba(120, 113, 108, 0.14);
 
   /* Typography */
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,

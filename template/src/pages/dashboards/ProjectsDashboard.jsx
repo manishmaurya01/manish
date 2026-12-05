@@ -28,14 +28,14 @@ const performanceData = {
     {
       label: "Assigned",
       data: projects.teamPerformance.assigned,
-      backgroundColor: "rgba(54,126,253,0.2)",
+      backgroundColor: "rgba(54, 126, 253, 0.2)",
       borderRadius: 5,
       maxBarThickness: 22,
     },
     {
       label: "Completed",
       data: projects.teamPerformance.completed,
-      backgroundColor: "#367efd",
+      backgroundColor: "var(--chart-1)",
       borderRadius: 5,
       maxBarThickness: 22,
     },
@@ -110,7 +110,7 @@ export default function ProjectsDashboard() {
           subtitle="Status of every task in the workspace"
           labels={projects.taskStatus.labels}
           values={projects.taskStatus.values}
-          colors={["#20beb8", "#367efd", "#8b5cf6", "#f5a623", "#ef6461"]}
+          colors={["var(--chart-3)", "var(--chart-1)", "var(--chart-2)", "var(--chart-4)", "var(--chart-5)"]}
           centerValue="186"
           centerLabel="Open tasks"
         />
@@ -124,7 +124,7 @@ export default function ProjectsDashboard() {
           data={performanceData}
           showLegend
           height="md"
-          options={{ scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: "#8791a8" } }, y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(135,145,168,0.14)" }, ticks: { color: "#8791a8" } } } }}
+          options={{ scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: "var(--muted)" } }, y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(120, 113, 108, 0.14)" }, ticks: { color: "var(--muted)" } } } }}
         />
 
         <Card>

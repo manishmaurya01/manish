@@ -30,8 +30,8 @@ const salesData = {
       type: "bar",
       label: "Revenue ($k)",
       data: ecommerce.sales.revenue,
-      backgroundColor: "rgba(54,126,253,0.22)",
-      hoverBackgroundColor: "#367efd",
+      backgroundColor: "rgba(54, 126, 253, 0.22)",
+      hoverBackgroundColor: "var(--chart-1)",
       borderRadius: 5,
       maxBarThickness: 26,
     },
@@ -39,8 +39,8 @@ const salesData = {
       type: "line",
       label: "Orders",
       data: ecommerce.sales.orders,
-      borderColor: "#8b5cf6",
-      backgroundColor: "#8b5cf6",
+      borderColor: "var(--chart-2)",
+      backgroundColor: "var(--chart-2)",
       tension: 0.4,
       borderWidth: 2.4,
       pointRadius: 0,
@@ -50,7 +50,7 @@ const salesData = {
   ],
 };
 
-const categoryColors = ["#367efd", "#8b5cf6", "#20beb8", "#de81f3", "#f5a623"];
+const categoryColors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-6)", "var(--chart-4)"];
 
 const orderChartData = {
   labels: ecommerce.ordersChart.labels,
@@ -58,14 +58,14 @@ const orderChartData = {
     {
       label: "Completed",
       data: ecommerce.ordersChart.completed,
-      backgroundColor: "#367efd",
+      backgroundColor: "var(--chart-1)",
       borderRadius: 5,
       maxBarThickness: 24,
     },
     {
       label: "Cancelled",
       data: ecommerce.ordersChart.cancelled,
-      backgroundColor: "rgba(232,93,90,0.55)",
+      backgroundColor: "var(--chart-5)",
       borderRadius: 5,
       maxBarThickness: 24,
     },
@@ -113,14 +113,14 @@ export default function EcommerceDashboard() {
           action={<Badge tone="success" dot>Healthy</Badge>}
           options={{
             scales: {
-              x: { grid: { display: false }, border: { display: false }, ticks: { color: "#8791a8" } },
-              y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(135,145,168,0.14)" }, ticks: { color: "#8791a8" } },
+              x: { grid: { display: false }, border: { display: false }, ticks: { color: "var(--muted)" } },
+              y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(120, 113, 108, 0.14)" }, ticks: { color: "var(--muted)" } },
               orders: {
                 position: "right",
                 beginAtZero: true,
                 border: { display: false },
                 grid: { display: false },
-                ticks: { color: "#8791a8" },
+                ticks: { color: "var(--muted)" },
               },
             },
           }}
@@ -240,8 +240,8 @@ export default function EcommerceDashboard() {
           height="md"
           options={{
             scales: {
-              x: { grid: { display: false }, border: { display: false }, ticks: { color: "#8791a8" } },
-              y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(135,145,168,0.14)" }, ticks: { color: "#8791a8" } },
+              x: { grid: { display: false }, border: { display: false }, ticks: { color: "var(--muted)" } },
+              y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(120, 113, 108, 0.14)" }, ticks: { color: "var(--muted)" } },
             },
           }}
         />

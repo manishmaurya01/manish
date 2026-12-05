@@ -27,14 +27,14 @@ const cashFlowData = {
     {
       label: "Inflow",
       data: finance.cashFlow.inflow,
-      borderColor: "var(--aqua)",
+      borderColor: "var(--chart-3)",
       backgroundColor: (context) => {
         const { chart } = context;
         const { ctx, chartArea } = chart;
-        if (!chartArea) return "rgba(32,190,184,0.08)";
+        if (!chartArea) return "rgba(32, 190, 184, 0.08)";
         const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-        gradient.addColorStop(0, "rgba(32,190,184,0.26)");
-        gradient.addColorStop(1, "rgba(32,190,184,0)");
+        gradient.addColorStop(0, "rgba(32, 190, 184, 0.26)");
+        gradient.addColorStop(1, "rgba(32, 190, 184, 0)");
         return gradient;
       },
       fill: true,
@@ -46,8 +46,8 @@ const cashFlowData = {
     {
       label: "Outflow",
       data: finance.cashFlow.outflow,
-      borderColor: "var(--error)",
-      backgroundColor: "rgba(220, 38, 38, 0.06)",
+      borderColor: "var(--chart-5)",
+      backgroundColor: "rgba(239, 68, 68, 0.06)",
       fill: true,
       tension: 0.4,
       pointRadius: 0,
@@ -63,14 +63,14 @@ const incomeExpenseData = {
     {
       label: "Income",
       data: finance.incomeExpense.income,
-      backgroundColor: "var(--primary)",
+      backgroundColor: "var(--chart-1)",
       borderRadius: 5,
       maxBarThickness: 22,
     },
     {
       label: "Expenses",
       data: finance.incomeExpense.expenses,
-      backgroundColor: "rgba(220, 38, 38, 0.55)",
+      backgroundColor: "var(--chart-5)",
       borderRadius: 5,
       maxBarThickness: 22,
     },

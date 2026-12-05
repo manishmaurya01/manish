@@ -27,14 +27,14 @@ const revenueData = {
     {
       label: "This year",
       data: overview.revenue.current,
-      borderColor: "#367efd",
+      borderColor: "var(--chart-1)",
       backgroundColor: (context) => {
         const { chart } = context;
         const { ctx, chartArea } = chart;
-        if (!chartArea) return "rgba(54,126,253,0.08)";
+        if (!chartArea) return "rgba(54, 126, 253, 0.08)";
         const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-        gradient.addColorStop(0, "rgba(54,126,253,0.24)");
-        gradient.addColorStop(1, "rgba(54,126,253,0)");
+        gradient.addColorStop(0, "rgba(54, 126, 253, 0.24)");
+        gradient.addColorStop(1, "rgba(54, 126, 253, 0)");
         return gradient;
       },
       fill: true,
@@ -46,7 +46,7 @@ const revenueData = {
     {
       label: "Previous year",
       data: overview.revenue.previous,
-      borderColor: "#8b5cf6",
+      borderColor: "var(--chart-2)",
       borderDash: [5, 4],
       fill: false,
       tension: 0.42,
@@ -63,14 +63,14 @@ const userGrowthData = {
     {
       label: "New users",
       data: overview.users.newUsers,
-      backgroundColor: "#367efd",
+      backgroundColor: "var(--chart-1)",
       borderRadius: 6,
       maxBarThickness: 26,
     },
     {
       label: "Returning",
       data: overview.users.returning,
-      backgroundColor: "#8b5cf6",
+      backgroundColor: "var(--chart-2)",
       borderRadius: 6,
       maxBarThickness: 26,
     },
@@ -130,7 +130,7 @@ export default function DefaultDashboard() {
           subtitle="Where your visitors come from"
           labels={overview.traffic.labels}
           values={overview.traffic.values}
-          colors={["#367efd", "#8b5cf6", "#20beb8", "#de81f3", "#f5a623"]}
+          colors={["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-6)", "var(--chart-4)"]}
           centerValue="18.4k"
           centerLabel="Total sessions"
           action={<Badge tone="primary">Live</Badge>}
@@ -148,8 +148,8 @@ export default function DefaultDashboard() {
           height="md"
           options={{
             scales: {
-              x: { stacked: true, grid: { display: false }, border: { display: false }, ticks: { color: "#8791a8" } },
-              y: { stacked: true, beginAtZero: true, border: { display: false }, grid: { color: "rgba(135,145,168,0.14)" }, ticks: { color: "#8791a8" } },
+              x: { stacked: true, grid: { display: false }, border: { display: false }, ticks: { color: "var(--muted)" } },
+              y: { stacked: true, beginAtZero: true, border: { display: false }, grid: { color: "rgba(120, 113, 108, 0.14)" }, ticks: { color: "var(--muted)" } },
             },
           }}
         />
@@ -306,27 +306,27 @@ export default function DefaultDashboard() {
               <div>
                 <span className="comparison-label">Previous month</span>
                 <strong className="comparison-value">$216,480</strong>
-                <span className="text-xs" style={{ color: "#aab5d0" }}>
+                <span className="text-xs" style={{ color: "var(--muted-2)" }}>
                   Baseline
                 </span>
               </div>
             </div>
             <div className="comparison-bars">
               <div>
-                <span style={{ width: "88%", background: "#367efd" }} />
+                <span style={{ width: "88%", background: "var(--chart-1)" }} />
               </div>
               <div>
-                <span style={{ width: "72%", background: "#8b5cf6" }} />
+                <span style={{ width: "72%", background: "var(--chart-2)" }} />
               </div>
             </div>
-            <div className="row-between mt-16" style={{ color: "#aab5d0", fontSize: "0.6875rem" }}>
+            <div className="row-between mt-16" style={{ color: "var(--muted-2)", fontSize: "0.6875rem" }}>
               <span>Revenue target</span>
               <span>92% achieved</span>
             </div>
-            <div className="progress mt-8" style={{ background: "rgba(255,255,255,0.12)" }}>
-              <span style={{ width: "92%", background: "linear-gradient(90deg,#6bcbfd,#8b5cf6)" }} />
+            <div className="progress mt-8" style={{ background: "rgba(120, 113, 108, 0.12)" }}>
+              <span style={{ width: "92%", background: "linear-gradient(90deg,var(--chart-3),var(--chart-2))" }} />
             </div>
-            <div className="flex items-center gap-8 mt-20" style={{ color: "#c9d3e8", fontSize: "0.75rem" }}>
+            <div className="flex items-center gap-8 mt-20" style={{ color: "var(--muted-2)", fontSize: "0.75rem" }}>
               <Wallet size={15} /> Keep momentum to hit your Q4 goal.
             </div>
           </div>

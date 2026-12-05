@@ -27,14 +27,14 @@ const performanceData = {
     {
       label: "Actual revenue",
       data: crm.salesPerformance.team,
-      borderColor: "#367efd",
+      borderColor: "var(--chart-1)",
       backgroundColor: (context) => {
         const { chart } = context;
         const { ctx, chartArea } = chart;
-        if (!chartArea) return "rgba(54,126,253,0.08)";
+        if (!chartArea) return "rgba(54, 126, 253, 0.08)";
         const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-        gradient.addColorStop(0, "rgba(54,126,253,0.26)");
-        gradient.addColorStop(1, "rgba(54,126,253,0)");
+        gradient.addColorStop(0, "rgba(54, 126, 253, 0.26)");
+        gradient.addColorStop(1, "rgba(54, 126, 253, 0)");
         return gradient;
       },
       fill: true,
@@ -46,7 +46,7 @@ const performanceData = {
     {
       label: "Target",
       data: crm.salesPerformance.target,
-      borderColor: "#8b5cf6",
+      borderColor: "var(--chart-2)",
       borderDash: [5, 4],
       pointRadius: 0,
       tension: 0.4,
@@ -61,14 +61,14 @@ const acquisitionData = {
     {
       label: "New customers",
       data: crm.acquisition.newCustomers,
-      backgroundColor: "#20beb8",
+      backgroundColor: "var(--chart-3)",
       borderRadius: 5,
       maxBarThickness: 24,
     },
     {
       label: "Churned",
       data: crm.acquisition.churned,
-      backgroundColor: "rgba(232,93,90,0.5)",
+      backgroundColor: "var(--chart-5)",
       borderRadius: 5,
       maxBarThickness: 24,
     },
@@ -114,7 +114,7 @@ export default function CrmDashboard() {
           showLegend
           height="lg"
           action={<Badge tone="success" dot>On track</Badge>}
-          options={{ scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: "#8791a8" } }, y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(135,145,168,0.14)" }, ticks: { color: "#8791a8", callback: (v) => `$${v}k` } } } }}
+          options={{ scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: "var(--muted)" } }, y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(120, 113, 108, 0.14)" }, ticks: { color: "var(--muted)", callback: (v) => `$${v}k` } } } }}
         />
 
         <Card>
@@ -157,7 +157,7 @@ export default function CrmDashboard() {
           data={acquisitionData}
           showLegend
           height="md"
-          options={{ scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: "#8791a8" } }, y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(135,145,168,0.14)" }, ticks: { color: "#8791a8" } } } }}
+          options={{ scales: { x: { grid: { display: false }, border: { display: false }, ticks: { color: "var(--muted)" } }, y: { beginAtZero: true, border: { display: false }, grid: { color: "rgba(120, 113, 108, 0.14)" }, ticks: { color: "var(--muted)" } } } }}
         />
 
         <DonutCard
@@ -165,7 +165,7 @@ export default function CrmDashboard() {
           subtitle="Distribution of all open and closed deals"
           labels={crm.dealStatus.map((item) => item.label)}
           values={crm.dealStatus.map((item) => item.value)}
-          colors={["#20beb8", "#367efd", "#8b5cf6", "#ef6461"]}
+          colors={["var(--chart-3)", "var(--chart-1)", "var(--chart-2)", "var(--chart-5)"]}
           centerValue="682"
           centerLabel="Total deals"
         />
