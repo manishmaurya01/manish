@@ -1,15 +1,25 @@
 import { useState } from "react";
-import { ChevronRight, Home, MoreHorizontal, SlidersHorizontal } from "lucide-react";
+import { ChevronRight, Home, MoreHorizontal } from "lucide-react";
 import PageHeader from "../../components/ui/PageHeader";
 import Pagination from "../../components/ui/Pagination";
 import { Card, CardHeader } from "../../components/ui/Card";
 import Badge from "../../components/ui/Badge";
-import Button from "../../components/ui/Button";
+
+const TOTAL_ROWS = 247;
+const COMPACT_ROWS = 48;
 
 export default function NavigationUI() {
-  const [page, setPage] = useState(3);
-  const [smallPage, setSmallPage] = useState(1);
+  const [page, setPage] = useState(9);
+  const [pageSize, setPageSize] = useState(10);
+  const [smallPage, setSmallPage] = useState(2);
   const [stepper, setStepper] = useState(2);
+
+  const totalPages = Math.max(1, Math.ceil(TOTAL_ROWS / pageSize));
+
+  function changePageSize(nextSize) {
+    setPageSize(nextSize);
+    setPage(1);
+  }
 
   return (
     <div>
@@ -55,26 +65,46 @@ export default function NavigationUI() {
 
         <div className="grid-2">
           <Card>
-            <CardHeader title="Full pagination" subtitle="With page gaps for large result sets." action={<Badge tone="neutral">Page {page} of 24</Badge>} />
+            <CardHeader title="Full pagination" subtitle="With page gaps for large result sets." action={<Badge tone="neutral">Page {page} of {totalPages}</Badge>} />
             <div className="card-body">
-              <Pagination page={page} totalPages={24} onChange={setPage} />
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                onChange={setPage}
+                pageSize={pageSize}
+                totalRows={TOTAL_ROWS}
+                onPageSizeChange={changePageSize}
+                pageSizeOptions={[10, 20, 50, 100]}
+                showSummary
+                showPageSize
+              />
               <div className="divider my-16" />
               <p className="text-xs muted">
-                Show at most seven controls. Collapse the middle into an ellipsis
-                and keep previous/next permanently visible.
+                A 247-row result set with more than seven pages. The middle
+                collapses into ellipses, duplicate page numbers never appear,
+                and changing the page size resets you to page 1. First and last
+                quick links appear for large sets.
               </p>
             </div>
           </Card>
 
           <Card>
-            <CardHeader title="Compact pagination" subtitle="For short lists and drawers." />
+            <CardHeader title="Compact pagination" subtitle="For short lists and drawers." action={<Badge tone="neutral">Page {smallPage} of 5</Badge>} />
             <div className="card-body">
-              <Pagination page={smallPage} totalPages={5} onChange={setSmallPage} />
+              <Pagination
+                page={smallPage}
+                totalPages={5}
+                onChange={setSmallPage}
+                pageSize={10}
+                totalRows={COMPACT_ROWS}
+                showSummary
+                compact
+              />
               <div className="divider my-16" />
-              <div className="pagination-summary">
-                <span className="text-xs muted">Showing 1–10 of 48 results</span>
-                <Button size="sm" variant="outline" icon={SlidersHorizontal}>Page size</Button>
-              </div>
+              <p className="text-xs muted">
+                Compact mode keeps only the previous/next controls and a live
+                page indicator — useful inside drawers or narrow panels.
+              </p>
             </div>
           </Card>
         </div>

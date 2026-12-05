@@ -317,3 +317,295 @@ export const projects = {
     { label: "Low", value: 22, percent: 24, tone: "aqua" },
   ],
 };
+
+/* Fictional sample data for the expanded dashboard set. */
+
+export const fintech = {
+  stats: [
+    { label: "Payment volume", value: "$1.84M", change: "18.6%", trend: "up", tone: "primary", spark: [26, 33, 31, 44, 52, 49, 64, 71, 78] },
+    { label: "Transactions", value: "48,204", change: "12.3%", trend: "up", tone: "violet", spark: [20, 25, 31, 29, 38, 44, 42, 51, 58] },
+    { label: "Success rate", value: "98.7%", change: "0.4%", trend: "up", tone: "aqua", spark: [50, 52, 51, 54, 55, 54, 56, 57, 58] },
+    { label: "Fraud blocked", value: "$42.8k", change: "6.2%", trend: "down", tone: "coral", spark: [40, 36, 38, 32, 30, 28, 26, 24, 20] },
+  ],
+  volume: {
+    labels: weekdays,
+    card: [182, 246, 224, 312, 298, 368, 412],
+    bank: [124, 156, 142, 198, 184, 232, 268],
+    wallet: [68, 84, 92, 106, 118, 132, 148],
+  },
+  rails: {
+    labels: ["Cards", "Bank transfer", "Wallets", "ACH", "BNPL"],
+    values: [38, 26, 16, 12, 8],
+  },
+  transactions: [
+    { id: "PAY-78241", merchant: "Northwind Traders", method: "Visa •• 4242", amount: 12400, status: "Settled", risk: "Low", time: "09:42" },
+    { id: "PAY-78240", merchant: "Lumen Labs", method: "ACH", amount: 8600, status: "Processing", risk: "Low", time: "09:28" },
+    { id: "PAY-78239", merchant: "Orbit Systems", method: "Mastercard •• 8841", amount: 4280, status: "Flagged", risk: "High", time: "09:14" },
+    { id: "PAY-78238", merchant: "Helio Studio", method: "Wallet", amount: 2190, status: "Settled", risk: "Low", time: "08:56" },
+    { id: "PAY-78237", merchant: "BrightPath", method: "Bank transfer", amount: 9400, status: "Settled", risk: "Medium", time: "08:31" },
+  ],
+  fraud: { labels: weekdays, blocked: [12, 18, 14, 22, 19, 28, 24], flagged: [32, 38, 34, 46, 42, 52, 48] },
+  settlement: [
+    { name: "Stripe", amount: "$482,400", status: "Ready", eta: "Today, 18:00", tone: "success" },
+    { name: "Adyen", amount: "$268,900", status: "In transit", eta: "Dec 05, 09:00", tone: "primary" },
+    { name: "PayPal", amount: "$124,600", status: "Ready", eta: "Today, 20:00", tone: "success" },
+    { name: "Bank rails", amount: "$86,200", status: "Delayed", eta: "Dec 06, 11:00", tone: "warning" },
+  ],
+  limits: [
+    { label: "Daily processing", used: 1.84, limit: 2.5, unit: "M", tone: "primary" },
+    { label: "Card throughput", used: 412, limit: 600, unit: "/min", tone: "violet" },
+    { label: "Chargeback ratio", used: 0.42, limit: 1, unit: "%", tone: "aqua" },
+  ],
+  api: [
+    { label: "Checkout API", uptime: "99.98%", latency: "124 ms", tone: "success" },
+    { label: "Payouts API", uptime: "99.94%", latency: "186 ms", tone: "success" },
+    { label: "Risk engine", uptime: "99.87%", latency: "42 ms", tone: "warning" },
+  ],
+  merchants: [
+    { name: "Northwind Traders", volume: "$284k", share: 24, tone: "primary" },
+    { name: "Lumen Labs", volume: "$196k", share: 18, tone: "violet" },
+    { name: "Orbit Systems", volume: "$148k", share: 14, tone: "aqua" },
+    { name: "Helio Studio", volume: "$112k", share: 11, tone: "amber" },
+  ],
+};
+
+export const goods = {
+  stats: [
+    { label: "Units in stock", value: "84,920", change: "4.8%", trend: "up", tone: "primary", spark: [34, 38, 36, 42, 46, 44, 50, 54, 58] },
+    { label: "Inventory value", value: "$1.24M", change: "2.1%", trend: "up", tone: "violet", spark: [28, 32, 34, 33, 38, 42, 41, 46, 50] },
+    { label: "Low stock SKUs", value: "34", change: "8.4%", trend: "down", tone: "amber", spark: [46, 44, 42, 40, 38, 36, 34, 30, 28] },
+    { label: "Fulfilment rate", value: "96.4%", change: "1.6%", trend: "up", tone: "aqua", spark: [42, 45, 44, 48, 50, 52, 51, 55, 58] },
+  ],
+  stock: {
+    labels: ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"],
+    available: [620, 684, 648, 712, 742, 718, 786, 824],
+    reserved: [184, 196, 208, 214, 226, 238, 244, 262],
+  },
+  categories: {
+    labels: ["Electronics", "Fashion", "Home", "Beauty", "Sports"],
+    values: [34, 28, 18, 12, 8],
+  },
+  warehouses: [
+    { name: "West Coast Hub", city: "Los Angeles", capacity: 32000, used: 84, units: "26,880", tone: "primary" },
+    { name: "East Coast Hub", city: "Newark", capacity: 28000, used: 71, units: "19,880", tone: "violet" },
+    { name: "Central Depot", city: "Chicago", capacity: 24000, used: 62, units: "14,880", tone: "aqua" },
+    { name: "EU Fulfilment", city: "Rotterdam", capacity: 18000, used: 48, units: "8,640", tone: "amber" },
+  ],
+  purchaseOrders: [
+    { id: "PO-4820", supplier: "Orbit Supply Co.", items: 12, value: "$18,400", eta: "Dec 06", status: "In transit" },
+    { id: "PO-4819", supplier: "Aero Textiles", items: 8, value: "$9,240", eta: "Dec 08", status: "Confirmed" },
+    { id: "PO-4818", supplier: "Lumen Works", items: 5, value: "$6,120", eta: "Dec 10", status: "Draft" },
+    { id: "PO-4817", supplier: "Terra Goods", items: 16, value: "$4,860", eta: "Dec 12", status: "Confirmed" },
+  ],
+  topMovers: [
+    { name: "Orbit Wireless Headphones", sku: "ORB-101", moved: 842, trend: "+18%", stock: 128, tone: "primary" },
+    { name: "Aero Runner Sneakers", sku: "AER-204", moved: 716, trend: "+12%", stock: 84, tone: "violet" },
+    { name: "Lumen Desk Lamp", sku: "LUM-330", moved: 592, trend: "+9%", stock: 46, tone: "aqua" },
+    { name: "Pulse Smart Watch", sku: "PLS-402", moved: 364, trend: "+24%", stock: 8, tone: "coral" },
+  ],
+  shipments: [
+    { id: "SHP-9021", carrier: "DHL Express", route: "LAX → NYC", status: "Out for delivery", eta: "Today", tone: "success" },
+    { id: "SHP-9020", carrier: "FedEx", route: "Newark → Austin", status: "In transit", eta: "Dec 05", tone: "primary" },
+    { id: "SHP-9019", carrier: "UPS", route: "Chicago → Seattle", status: "Delayed", eta: "Dec 07", tone: "warning" },
+  ],
+};
+
+export const portfolio = {
+  stats: [
+    { label: "Portfolio value", value: "$2.48M", change: "18.4%", trend: "up", tone: "primary", spark: [28, 34, 32, 42, 46, 44, 54, 60, 68] },
+    { label: "Today's change", value: "+$18,420", change: "0.74%", trend: "up", tone: "aqua", spark: [38, 42, 40, 46, 44, 50, 48, 54, 58] },
+    { label: "YTD return", value: "24.8%", change: "6.2%", trend: "up", tone: "violet", spark: [22, 26, 30, 28, 36, 42, 46, 52, 60] },
+    { label: "Risk score", value: "Moderate", change: "42/100", trend: "up", tone: "amber", spark: [40, 42, 41, 44, 43, 46, 45, 48, 47] },
+  ],
+  performance: {
+    labels: months,
+    value: [1840, 1912, 1886, 2014, 2088, 2054, 2186, 2264, 2238, 2382, 2426, 2480],
+    benchmark: [1840, 1882, 1904, 1968, 2012, 2046, 2098, 2142, 2168, 2226, 2284, 2342],
+  },
+  allocation: {
+    labels: ["Equities", "Bonds", "Crypto", "Cash", "Real estate"],
+    values: [42, 24, 14, 10, 10],
+  },
+  holdings: [
+    { symbol: "AAPL", name: "Apple Inc.", class: "Equity", units: 420, price: "$214.28", value: "$90,000", change: "+2.4%", trend: "up", tone: "primary" },
+    { symbol: "MSFT", name: "Microsoft Corp.", class: "Equity", units: 280, price: "$428.12", value: "$119,874", change: "+1.8%", trend: "up", tone: "violet" },
+    { symbol: "NVDA", name: "NVIDIA Corp.", class: "Equity", units: 160, price: "$138.44", value: "$22,150", change: "-0.6%", trend: "down", tone: "coral" },
+    { symbol: "VTI", name: "Vanguard Total Market", class: "ETF", units: 640, price: "$286.10", value: "$183,104", change: "+0.9%", trend: "up", tone: "aqua" },
+    { symbol: "BTC", name: "Bitcoin", class: "Crypto", units: 1.8, price: "$64,820", value: "$116,676", change: "+4.2%", trend: "up", tone: "amber" },
+  ],
+  watchlist: [
+    { symbol: "TSLA", name: "Tesla", price: "$248.50", change: "+3.1%", signal: "Momentum", tone: "coral" },
+    { symbol: "ETH", name: "Ethereum", price: "$3,412", change: "+1.7%", signal: "Watch", tone: "violet" },
+    { symbol: "JNJ", name: "Johnson & Johnson", price: "$156.20", change: "-0.4%", signal: "Value", tone: "aqua" },
+  ],
+  risk: [
+    { label: "Volatility", value: "12.4%", percent: 42, tone: "primary" },
+    { label: "Concentration", value: "28.6%", percent: 58, tone: "violet" },
+    { label: "Drawdown", value: "-4.8%", percent: 32, tone: "aqua" },
+    { label: "Liquidity", value: "86/100", percent: 86, tone: "success" },
+  ],
+  income: [
+    { name: "Apple dividend", date: "Dec 08", amount: "$1,260", status: "Upcoming" },
+    { name: "Microsoft dividend", date: "Dec 11", amount: "$840", status: "Upcoming" },
+    { name: "Bond coupon", date: "Dec 15", amount: "$2,400", status: "Scheduled" },
+    { name: "VTI distribution", date: "Dec 19", amount: "$1,840", status: "Scheduled" },
+  ],
+  activity: [
+    { title: "Bought 40 shares of NVDA", detail: "Equity · $5,537.60", time: "Today, 10:24", tone: "primary" },
+    { title: "Dividend received", detail: "MSFT · $840.00", time: "Dec 02, 09:12", tone: "success" },
+    { title: "Rebalanced allocation", detail: "Reduced crypto from 16% to 14%", time: "Nov 28, 15:40", tone: "warning" },
+    { title: "Watchlist alert", detail: "TSLA crossed $248.00", time: "Nov 26, 11:08", tone: "violet" },
+  ],
+};
+
+/* Additional modules used by the enriched dashboard experiences. */
+
+export const overviewExtras = {
+  pulse: [
+    { label: "Live visitors", value: "1,284", delta: "+8.2%", tone: "aqua", points: [18, 24, 22, 30, 28, 36, 42, 39, 48] },
+    { label: "Checkout starts", value: "486", delta: "+3.6%", tone: "violet", points: [14, 18, 16, 22, 26, 24, 30, 34, 38] },
+    { label: "Avg. session", value: "4m 12s", delta: "+12s", tone: "amber", points: [22, 21, 24, 23, 27, 26, 30, 29, 33] },
+    { label: "Support queue", value: "12", delta: "-4", tone: "coral", points: [36, 34, 31, 32, 28, 26, 24, 22, 19] },
+  ],
+  funnel: [
+    { label: "Sessions", value: "48,204", percent: 100, tone: "primary" },
+    { label: "Product views", value: "32,840", percent: 68, tone: "violet" },
+    { label: "Add to cart", value: "12,420", percent: 38, tone: "aqua" },
+    { label: "Checkout", value: "6,284", percent: 22, tone: "amber" },
+    { label: "Purchased", value: "4,862", percent: 14, tone: "coral" },
+  ],
+  team: [
+    { name: "Sarah Chen", role: "Growth lead", status: "Online", tone: "aqua" },
+    { name: "Alex Morgan", role: "Sales", status: "In a meeting", tone: "amber" },
+    { name: "Jamie Park", role: "Design", status: "Online", tone: "aqua" },
+    { name: "Taylor Reyes", role: "Engineering", status: "Focus mode", tone: "violet" },
+  ],
+  targets: [
+    { label: "Revenue target", value: 92, caption: "$248.6k of $270k", tone: "primary" },
+    { label: "New signups", value: 78, caption: "1,248 of 1,600", tone: "violet" },
+    { label: "NPS score", value: 64, caption: "Target 70", tone: "aqua" },
+  ],
+};
+
+export const fintechExtras = {
+  accounts: [
+    { name: "Operating account", bank: "Mercury", balance: "$842,400", change: "+4.2%", tone: "primary" },
+    { name: "Reserve account", bank: "JPMorgan", balance: "$486,200", change: "+1.8%", tone: "violet" },
+    { name: "Payout clearing", bank: "Stripe Treasury", balance: "$128,640", change: "+9.4%", tone: "aqua" },
+    { name: "Tax reserve", bank: "Wise", balance: "$94,800", change: "+0.6%", tone: "amber" },
+  ],
+  cards: [
+    { name: "Corporate Visa", last4: "4242", holder: "Nexora Inc.", limit: 50000, spent: 18420, tone: "violet" },
+    { name: "Ops Mastercard", last4: "8841", holder: "Jamie Park", limit: 25000, spent: 9260, tone: "aqua" },
+  ],
+  fx: [
+    { pair: "USD / EUR", rate: "0.9214", change: "+0.18%", trend: "up", tone: "primary" },
+    { pair: "USD / GBP", rate: "0.7842", change: "-0.07%", trend: "down", tone: "violet" },
+    { pair: "USD / INR", rate: "83.412", change: "+0.24%", trend: "up", tone: "aqua" },
+    { pair: "USD / SGD", rate: "1.3428", change: "+0.11%", trend: "up", tone: "amber" },
+  ],
+  payouts: [
+    { name: "Northwind Traders", amount: "$42,800", method: "ACH", eta: "Today, 16:00", status: "Queued" },
+    { name: "Lumen Labs", amount: "$18,240", method: "Wire", eta: "Today, 18:00", status: "Processing" },
+    { name: "Orbit Systems", amount: "$9,640", method: "SEPA", eta: "Dec 05, 09:00", status: "Queued" },
+    { name: "Helio Studio", amount: "$6,280", method: "Wallet", eta: "Dec 05, 12:00", status: "Hold" },
+  ],
+  riskFeed: [
+    { title: "Velocity rule triggered", detail: "3 attempts from the same device in 90s", level: "High", tone: "danger" },
+    { title: "Geo mismatch", detail: "Card used in a new country", level: "Medium", tone: "warning" },
+    { title: "Sanctions list cleared", detail: "Automated screening completed", level: "Low", tone: "success" },
+  ],
+};
+
+export const ecommerceExtras = {
+  channels: [
+    { label: "Web store", value: 48, revenue: "$88,760", tone: "primary" },
+    { label: "Mobile app", value: 27, revenue: "$49,920", tone: "violet" },
+    { label: "Marketplace", value: 16, revenue: "$29,580", tone: "aqua" },
+    { label: "Retail pop-up", value: 9, revenue: "$16,660", tone: "amber" },
+  ],
+  coupons: [
+    { code: "WINTER20", uses: 842, discount: "20%", revenue: "$18,420", status: "Active" },
+    { code: "FREESHIP", uses: 614, discount: "Free ship", revenue: "$9,840", status: "Active" },
+    { code: "VIP15", uses: 218, discount: "15%", revenue: "$12,640", status: "Scheduled" },
+  ],
+  returns: [
+    { id: "RET-2041", product: "Aero Runner Sneakers", reason: "Wrong size", amount: "$119.00", status: "Approved" },
+    { id: "RET-2040", product: "Pulse Smart Watch", reason: "Defective", amount: "$219.00", status: "In review" },
+    { id: "RET-2039", product: "Lumen Desk Lamp", reason: "Changed mind", amount: "$64.00", status: "Refunded" },
+  ],
+  fulfilment: [
+    { label: "Picked", value: 92, tone: "primary" },
+    { label: "Packed", value: 78, tone: "violet" },
+    { label: "Shipped", value: 64, tone: "aqua" },
+    { label: "Delivered", value: 56, tone: "success" },
+  ],
+};
+
+export const crmExtras = {
+  deals: [
+    { name: "Acme Corporation", value: "$48,000", stage: "Negotiation", owner: "Sarah Chen", close: "Dec 12", probability: 72 },
+    { name: "Northwind Traders", value: "$32,400", stage: "Proposal", owner: "Alex Morgan", close: "Dec 18", probability: 54 },
+    { name: "Lumen Labs", value: "$18,400", stage: "Discovery", owner: "Lana Steiner", close: "Jan 08", probability: 32 },
+    { name: "Orbit Systems", value: "$14,800", stage: "At risk", owner: "Jamie Park", close: "Dec 22", probability: 24 },
+  ],
+  health: [
+    { label: "Healthy accounts", value: 68, tone: "success" },
+    { label: "Needs attention", value: 22, tone: "warning" },
+    { label: "At risk", value: 10, tone: "danger" },
+  ],
+  campaigns: [
+    { name: "Q4 enterprise push", leads: 842, conversion: "8.4%", spend: "$12,400", tone: "primary" },
+    { name: "Partner webinar", leads: 418, conversion: "12.1%", spend: "$4,800", tone: "violet" },
+    { name: "Retargeting", leads: 1264, conversion: "3.8%", spend: "$6,200", tone: "aqua" },
+  ],
+};
+
+export const projectExtras = {
+  burndown: {
+    labels: ["Day 1", "Day 3", "Day 5", "Day 7", "Day 9", "Day 11", "Day 13", "Day 15"],
+    ideal: [120, 105, 90, 75, 60, 45, 30, 15],
+    actual: [120, 112, 96, 88, 66, 54, 38, 21],
+  },
+  risks: [
+    { title: "API contract freeze", project: "Nexora Platform", impact: "High", owner: "Taylor Reyes", tone: "danger" },
+    { title: "Design QA capacity", project: "Mobile App v3", impact: "Medium", owner: "Jamie Park", tone: "warning" },
+    { title: "Vendor delivery delay", project: "Data Warehouse", impact: "Medium", owner: "Alex Morgan", tone: "warning" },
+  ],
+  milestones: [
+    { name: "Design system v2", date: "Dec 12", status: "On track", tone: "success" },
+    { name: "Platform beta", date: "Dec 18", status: "At risk", tone: "warning" },
+    { name: "Mobile release", date: "Dec 24", status: "On track", tone: "success" },
+    { name: "Q1 planning", date: "Jan 06", status: "Planned", tone: "primary" },
+  ],
+  sprint: [
+    { label: "Committed", value: 58, tone: "primary" },
+    { label: "Completed", value: 42, tone: "success" },
+    { label: "Carried over", value: 9, tone: "warning" },
+    { label: "Blocked", value: 7, tone: "danger" },
+  ],
+};
+
+export const portfolioExtras = {
+  sectors: [
+    { label: "Technology", weight: 38, change: "+2.8%", tone: "primary" },
+    { label: "Financials", weight: 16, change: "+1.2%", tone: "violet" },
+    { label: "Healthcare", weight: 14, change: "-0.4%", tone: "aqua" },
+    { label: "Consumer", weight: 12, change: "+0.9%", tone: "amber" },
+    { label: "Energy", weight: 8, change: "-1.1%", tone: "coral" },
+    { label: "Other", weight: 12, change: "+0.3%", tone: "sky" },
+  ],
+  orders: [
+    { id: "ORD-8841", side: "Buy", symbol: "NVDA", units: 40, price: "$138.44", total: "$5,537.60", status: "Filled", date: "Today, 10:24" },
+    { id: "ORD-8840", side: "Sell", symbol: "AAPL", units: 20, price: "$214.28", total: "$4,285.60", status: "Filled", date: "Today, 09:42" },
+    { id: "ORD-8839", side: "Buy", symbol: "VTI", units: 12, price: "$286.10", total: "$3,433.20", status: "Queued", date: "Dec 03, 15:18" },
+    { id: "ORD-8838", side: "Buy", symbol: "BTC", units: 0.2, price: "$64,820", total: "$12,964.00", status: "Filled", date: "Dec 02, 11:06" },
+  ],
+  monthlyReturns: [2.4, -1.2, 3.8, 1.6, -0.8, 4.2, 2.1, 3.4, -2.2, 1.8, 2.6, 1.4],
+  goals: [
+    { name: "Retirement corpus", current: 1840000, target: 3200000, tone: "primary" },
+    { name: "Property fund", current: 286000, target: 500000, tone: "violet" },
+    { name: "Education fund", current: 96400, target: 180000, tone: "aqua" },
+  ],
+};
+

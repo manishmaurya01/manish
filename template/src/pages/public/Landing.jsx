@@ -4,13 +4,17 @@ import {
   ArrowRight,
   ArrowUpRight,
   BarChart3,
+  Blocks,
+  Box,
   Check,
   ChevronDown,
   Command,
   FolderKanban,
   Gauge,
+  Layers,
   LayoutDashboard,
   LineChart,
+  MonitorSmartphone,
   Moon,
   Palette,
   PanelLeft,
@@ -25,13 +29,11 @@ import {
 import { faqs } from "../../data/appData";
 import { cx } from "../../utils/cx";
 
-const logoWords = ["ACME", "Northwind", "LUMEN", "Orbit", "BrightPath", "MONOGRAM"];
-
 const heroStats = [
-  { value: "5", label: "Dashboards" },
-  { value: "64", label: "Pages" },
-  { value: "20+", label: "Components" },
-  { value: "0", label: "Backends" },
+  { value: "5", label: "Dashboards", icon: LayoutDashboard, tone: "primary" },
+  { value: "64", label: "Responsive pages", icon: Layers, tone: "violet" },
+  { value: "20+", label: "Components", icon: Blocks, tone: "aqua" },
+  { value: "0", label: "Backend setup", icon: Box, tone: "amber" },
 ];
 
 const features = [
@@ -40,6 +42,7 @@ const features = [
     title: "Five focused dashboards",
     text: "Analytics, ecommerce, CRM, finance and project management — each with its own data model, charts and widgets.",
     tone: "primary",
+    featured: true,
   },
   {
     icon: Palette,
@@ -118,6 +121,60 @@ const dashboardTours = [
     text: "Project progress, task distribution, team workload and upcoming deadlines make blockers obvious early.",
     points: ["Project progress", "Workload balance", "Deadline calendar"],
     accent: "#ef6461",
+  },
+];
+
+const heroViews = [
+  {
+    id: "overview",
+    label: "Overview",
+    nav: "Overview",
+    accent: "#367efd",
+    greeting: "Good morning, Manish",
+    subtitle: "Here is what is happening today.",
+    pill: "Last 30 days",
+    kpis: [
+      { label: "Revenue", value: "$248.6k", change: "+12.4%", color: "#367efd" },
+      { label: "Users", value: "18,492", change: "+8.1%", color: "#8b5cf6" },
+      { label: "Orders", value: "6,284", change: "+5.7%", color: "#20beb8" },
+    ],
+    donut: "conic-gradient(#367efd 0 46%, #8b5cf6 46% 74%, #20beb8 74% 100%)",
+    tableTitle: "Recent transactions",
+    bars: [62, 84, 48, 92, 70, 58, 88],
+  },
+  {
+    id: "sales",
+    label: "Sales",
+    nav: "Ecommerce",
+    accent: "#8b5cf6",
+    greeting: "Ecommerce pulse",
+    subtitle: "Sales, orders and stock at a glance.",
+    pill: "This week",
+    kpis: [
+      { label: "Sales", value: "$84.2k", change: "+9.8%", color: "#8b5cf6" },
+      { label: "Orders", value: "2,418", change: "+6.2%", color: "#367efd" },
+      { label: "Returns", value: "1.4%", change: "-0.6%", color: "#20beb8" },
+    ],
+    donut: "conic-gradient(#8b5cf6 0 52%, #367efd 52% 78%, #f5a623 78% 100%)",
+    tableTitle: "Top products",
+    bars: [48, 72, 60, 88, 54, 94, 66],
+  },
+  {
+    id: "pipeline",
+    label: "Pipeline",
+    nav: "CRM",
+    accent: "#20beb8",
+    greeting: "Pipeline health",
+    subtitle: "Every deal stage, without the noise.",
+    pill: "This quarter",
+    kpis: [
+      { label: "Open deals", value: "184", change: "+14.2%", color: "#20beb8" },
+      { label: "Win rate", value: "38.6%", change: "+3.1%", color: "#367efd" },
+      { label: "Churn", value: "2.2%", change: "-0.4%", color: "#ef6461" },
+    ],
+    donut: "conic-gradient(#20beb8 0 58%, #367efd 58% 82%, #ef6461 82% 100%)",
+    tableTitle: "Open deals",
+    bars: [74, 58, 90, 64, 82, 50, 76],
   },
 ];
 
@@ -213,18 +270,19 @@ const plans = [
   },
 ];
 
-function MiniChart({ accent = "#367efd" }) {
+function MiniChart({ accent = "#367efd", id = "mini" }) {
+  const gradientId = `${id}-${accent.replace("#", "")}`;
   return (
     <svg viewBox="0 0 240 76" className="mini-chart" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id={`mini-${accent.replace("#", "")}`} x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={accent} stopOpacity="0.32" />
           <stop offset="100%" stopColor={accent} stopOpacity="0" />
         </linearGradient>
       </defs>
       <path
         d="M0 58 L24 50 L48 54 L72 38 L96 44 L120 28 L144 34 L168 20 L192 26 L216 12 L240 18 L240 76 L0 76 Z"
-        fill={`url(#mini-${accent.replace("#", "")})`}
+        fill={`url(#${gradientId})`}
       />
       <path
         d="M0 58 L24 50 L48 54 L72 38 L96 44 L120 28 L144 34 L168 20 L192 26 L216 12 L240 18"
@@ -238,10 +296,34 @@ function MiniChart({ accent = "#367efd" }) {
 }
 
 function HeroPreview() {
+  const [activeView, setActiveView] = useState("overview");
+  const view = heroViews.find((item) => item.id === activeView) ?? heroViews[0];
+
   return (
-    <div className="hero-preview" aria-hidden="true">
-      <div className="hp-glow" />
-      <div className="hp-window">
+    <div className="hero-preview">
+      <div className="hp-slab" aria-hidden="true" />
+      <div className="hp-glow" aria-hidden="true" />
+
+      <div className="hp-switch-wrap">
+        <span className="hp-switch-label">
+          <span className="hp-switch-dot" /> Preview
+        </span>
+        <div className="hp-switch" role="group" aria-label="Choose a dashboard preview">
+          {heroViews.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={cx("hp-switch-btn", activeView === item.id && "active")}
+              aria-pressed={activeView === item.id}
+              onClick={() => setActiveView(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="hp-window" aria-hidden="true">
         <div className="hp-topbar">
           <div className="hp-dots">
             <span />
@@ -258,19 +340,15 @@ function HeroPreview() {
             <div className="hp-brand">
               <span>N</span> NEXORA
             </div>
-            {[
-              ["Overview", true],
-              ["Ecommerce", false],
-              ["CRM", false],
-              ["Finance", false],
-              ["Projects", false],
-            ].map(([label, active]) => (
-              <div key={label} className={cx("hp-nav", active && "active")}>
+            <span className="hp-nav-label">Workspace</span>
+            {["Overview", "Ecommerce", "CRM", "Finance", "Projects"].map((label) => (
+              <div key={label} className={cx("hp-nav", view.nav === label && "active")}>
                 <i />
                 {label}
               </div>
             ))}
             <div className="hp-nav-divider" />
+            <span className="hp-nav-label">Manage</span>
             <div className="hp-nav">
               <i />
               Chat
@@ -283,25 +361,25 @@ function HeroPreview() {
               <i />
               Settings
             </div>
+            <div className="hp-sidebar-card">
+              <strong>Demo workspace</strong>
+              <span>Sample data</span>
+            </div>
           </aside>
           <div className="hp-main">
             <div className="hp-heading">
               <div>
-                <strong>Good morning, Manish</strong>
-                <small>Here is what is happening today.</small>
+                <strong>{view.greeting}</strong>
+                <small>{view.subtitle}</small>
               </div>
-              <span className="hp-pill">Last 30 days</span>
+              <span className="hp-pill">{view.pill}</span>
             </div>
             <div className="hp-stats">
-              {[
-                ["Revenue", "$248.6k", "#367efd", "+12.4%"],
-                ["Users", "18,492", "#8b5cf6", "+8.1%"],
-                ["Orders", "6,284", "#20beb8", "+5.7%"],
-              ].map(([label, value, color, change]) => (
-                <div className="hp-stat" key={label}>
-                  <span>{label}</span>
-                  <strong>{value}</strong>
-                  <em style={{ color }}>{change}</em>
+              {view.kpis.map((kpi) => (
+                <div className="hp-stat" key={kpi.label}>
+                  <span>{kpi.label}</span>
+                  <strong>{kpi.value}</strong>
+                  <em style={{ color: kpi.color }}>{kpi.change}</em>
                 </div>
               ))}
             </div>
@@ -311,14 +389,20 @@ function HeroPreview() {
                   <span>Revenue overview</span>
                   <i />
                 </div>
-                <MiniChart />
+                <MiniChart accent={view.accent} id="hero" />
+                <div className="hp-card-foot">
+                  <span>
+                    <i style={{ background: view.accent }} /> This period
+                  </span>
+                  <strong>{view.kpis[0].change}</strong>
+                </div>
               </div>
               <div className="hp-card">
                 <div className="hp-card-head">
                   <span>Traffic</span>
                 </div>
                 <div className="hp-donut">
-                  <div className="hp-donut-ring" />
+                  <div className="hp-donut-ring" style={{ background: view.donut }} />
                 </div>
                 <div className="hp-legend">
                   <span>
@@ -332,7 +416,7 @@ function HeroPreview() {
             </div>
             <div className="hp-table">
               <div className="hp-card-head">
-                <span>Recent transactions</span>
+                <span>{view.tableTitle}</span>
                 <i />
               </div>
               {[0, 1, 2].map((row) => (
@@ -343,9 +427,57 @@ function HeroPreview() {
                 </div>
               ))}
             </div>
+            <div className="hp-bars">
+              {view.bars.map((height, index) => (
+                <span
+                  key={index}
+                  style={{
+                    height: `${height}%`,
+                    background:
+                      index === 3
+                        ? view.accent
+                        : `color-mix(in srgb, ${view.accent} 30%, transparent)`,
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
+
+      <div className="hp-float hp-float-a" aria-hidden="true">
+        <span className="hp-float-icon">
+          <Palette size={14} />
+        </span>
+        <div>
+          <strong>6 accent themes</strong>
+          <small>Light and dark tokens</small>
+        </div>
+      </div>
+      <div className="hp-float hp-float-b" aria-hidden="true">
+        <span className="hp-float-icon aqua">
+          <Check size={14} />
+        </span>
+        <div>
+          <strong>Demo data ready</strong>
+          <small>No backend to configure</small>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FeatureVisual() {
+  return (
+    <div className="feature-dash-row" aria-hidden="true">
+      {dashboardTours.map((item) => {
+        const Icon = item.icon;
+        return (
+          <span key={item.id} style={{ "--dash-accent": item.accent }}>
+            <Icon size={15} />
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -355,80 +487,110 @@ function Landing() {
   const [openFaq, setOpenFaq] = useState(0);
   const tour = dashboardTours[activeTour];
 
+  function handleTourKeyDown(event) {
+    const lastIndex = dashboardTours.length - 1;
+    let nextIndex = null;
+
+    if (event.key === "ArrowRight") nextIndex = activeTour === lastIndex ? 0 : activeTour + 1;
+    if (event.key === "ArrowLeft") nextIndex = activeTour === 0 ? lastIndex : activeTour - 1;
+    if (event.key === "Home") nextIndex = 0;
+    if (event.key === "End") nextIndex = lastIndex;
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setActiveTour(nextIndex);
+    const tabs = event.currentTarget.querySelectorAll('[role="tab"]');
+    tabs[nextIndex]?.focus();
+  }
+
   return (
     <div className="landing" id="top">
       {/* ================= HERO ================= */}
       <section className="hero">
-        <div className="hero-grid-bg" />
-        <div className="hero-orb orb-a" />
-        <div className="hero-orb orb-b" />
+        <div className="hero-grid-bg" aria-hidden="true" />
+        <div className="hero-orb orb-a" aria-hidden="true" />
+        <div className="hero-orb orb-b" aria-hidden="true" />
+        <div className="hero-orb orb-c" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-copy">
             <span className="hero-badge">
-              <Sparkles size={13} /> New · NEXORA 2.0 admin system
+              <span className="hero-badge-icon">
+                <MonitorSmartphone size={13} />
+              </span>
+              React 19 admin template
+              <span className="hero-badge-sep" aria-hidden="true" />
+              <span className="hero-badge-muted">no backend</span>
             </span>
             <h1>
-              The admin system your
-              <span className="gradient-text"> product deserves.</span>
+              <span className="hero-h1-line">The admin system</span>
+              <span className="hero-h1-line">your product</span>
+              <span className="hero-highlight">actually deserves.</span>
             </h1>
             <p>
-              Five polished dashboards, 64 responsive pages and a themeable
-              component library — built with React, Vite and Chart.js. No
-              TypeScript. No backend required.
+              Five polished dashboards, 64 responsive pages and 20+ reusable
+              components. Real Chart.js charts, a keyboard-first command menu and
+              honest demo data — all client-side.
             </p>
             <div className="hero-actions">
-              <Link to="/dashboard" className="btn btn-lg">
-                Explore the dashboard <ArrowRight size={17} />
+              <Link to="/dashboard" className="btn btn-lg hero-cta">
+                Explore the live demo <ArrowRight size={17} />
               </Link>
               <a href="#dashboards" className="btn btn-outline btn-lg hero-secondary">
-                See all five dashboards
+                Tour all five dashboards
               </a>
             </div>
-            <div className="hero-trust">
-              <div className="avatars">
-                {["01", "02", "03", "04"].map((initials, index) => (
-                  <span
-                    key={initials}
-                    className="avatar avatar-sm"
-                    style={{
-                      background: ["#367efd", "#8b5cf6", "#20beb8", "#e79b21"][index],
-                      color: "#fff",
-                    }}
-                  >
-                    {initials}
-                  </span>
-                ))}
-              </div>
-              <div>
-                <div className="stars">
-                  <Check size={13} />
-                  <strong>All screens included</strong>
-                </div>
-                <span>Demo data loads instantly — no backend setup</span>
-              </div>
+            <div className="hero-checks">
+              <span>
+                <Check size={14} /> Demo data included
+              </span>
+              <span>
+                <Check size={14} /> Light and dark
+              </span>
+              <span>
+                <Check size={14} /> Accessible controls
+              </span>
             </div>
           </div>
           <HeroPreview />
         </div>
 
-        <div className="container hero-stats">
-          {heroStats.map((stat) => (
-            <div key={stat.label}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </div>
-          ))}
+        <div className="container hero-rail">
+          <div className="hero-rail-head">
+            <span className="hero-rail-kicker">Inside the box</span>
+            <p>Everything below ships in the repo. No services to wire up.</p>
+          </div>
+          <div className="hero-stats">
+            {heroStats.map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div className={cx("hero-stat", stat.tone)} key={stat.label}>
+                  <span className="hero-stat-icon">
+                    <Icon size={17} />
+                  </span>
+                  <div className="hero-stat-copy">
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <section className="logo-strip">
+      <section className="logo-strip" aria-label="Technology stack">
         <div className="container">
-          <span>Powering dashboards at</span>
+          <span className="logo-label">Built with</span>
           <div className="logo-row">
-            {logoWords.map((word) => (
-              <span key={word}>{word}</span>
-            ))}
+            {["React 19", "Vite", "React Router", "Chart.js", "Lucide", "Hook Form + Zod", "Plain CSS"].map(
+              (word) => (
+                <span key={word} className="logo-item">
+                  {word}
+                </span>
+              ),
+            )}
           </div>
+          <span className="logo-note">No UI framework · no backend</span>
         </div>
       </section>
 
@@ -447,12 +609,16 @@ function Landing() {
             {features.map((feature) => {
               const Icon = feature.icon;
               return (
-                <article className="feature-card" key={feature.title}>
+                <article
+                  className={cx("feature-card", feature.tone, feature.featured && "featured")}
+                  key={feature.title}
+                >
                   <span className={`feature-icon ${feature.tone}`}>
                     <Icon size={20} />
                   </span>
                   <h3>{feature.title}</h3>
                   <p>{feature.text}</p>
+                  {feature.featured ? <FeatureVisual /> : null}
                 </article>
               );
             })}
@@ -464,7 +630,7 @@ function Landing() {
       <section className="section section-tinted" id="dashboards">
         <div className="container">
           <div className="section-head">
-            <span className="section-eyebrow">Five dashboards</span>
+            <span className="section-eyebrow violet">Five dashboards</span>
             <h2>One shell. Five very different jobs.</h2>
             <p>
               Each dashboard uses the same design language but its own metrics,
@@ -474,16 +640,20 @@ function Landing() {
           </div>
 
           <div className="tour">
-            <div className="tour-tabs" role="tablist" aria-label="Dashboards">
+            <div className="tour-tabs" role="tablist" aria-label="Dashboards" onKeyDown={handleTourKeyDown}>
               {dashboardTours.map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <button
                     key={item.id}
+                    id={`tour-tab-${item.id}`}
                     type="button"
                     role="tab"
                     aria-selected={activeTour === index}
+                    aria-controls="dashboard-tour-panel"
+                    tabIndex={activeTour === index ? 0 : -1}
                     className={cx("tour-tab", activeTour === index && "active")}
+                    style={{ "--tour-accent": item.accent }}
                     onClick={() => setActiveTour(index)}
                   >
                     <Icon size={16} />
@@ -493,7 +663,14 @@ function Landing() {
               })}
             </div>
 
-            <div className="tour-panel" style={{ "--tour-accent": tour.accent }}>
+            <div
+              id="dashboard-tour-panel"
+              className="tour-panel"
+              role="tabpanel"
+              aria-labelledby={`tour-tab-${tour.id}`}
+              tabIndex={0}
+              style={{ "--tour-accent": tour.accent }}
+            >
               <div className="tour-copy">
                 <span className="tour-kicker">{tour.label} dashboard</span>
                 <h3>{tour.title}</h3>
@@ -516,21 +693,21 @@ function Landing() {
                       <strong>{tour.label} overview</strong>
                       <small>Last 30 days · demo data</small>
                     </div>
-                    <span className="tv-pill">Live</span>
+                    <span className="tv-pill">Demo data</span>
                   </div>
                   <div className="tv-kpis">
                     {[0, 1, 2].map((item) => (
                       <div key={item}>
                         <span />
-                        <strong>
-                          {["$84.2k", "2,418", "98.4%"][(item + activeTour) % 3]}
-                        </strong>
-                        <em>+{6 + item * 3}.{item}%</em>
+                        <strong>{["$84.2k", "2,418", "98.4%"][(item + activeTour) % 3]}</strong>
+                        <em>
+                          +{6 + item * 3}.{item}%
+                        </em>
                       </div>
                     ))}
                   </div>
                   <div className="tv-chart">
-                    <MiniChart accent={tour.accent} />
+                    <MiniChart accent={tour.accent} id={`tour-${tour.id}`} />
                   </div>
                   <div className="tv-bars">
                     {[62, 84, 48, 92, 70, 58, 88].map((height, index) => (
@@ -547,6 +724,13 @@ function Landing() {
                     ))}
                   </div>
                 </div>
+                <div className="tv-float">
+                  <span style={{ background: tour.accent }} />
+                  <div>
+                    <strong>{tour.points[0]}</strong>
+                    <small>Included in this view</small>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -558,7 +742,7 @@ function Landing() {
         <div className="container">
           <div className="components-layout">
             <div className="components-copy">
-              <span className="section-eyebrow">Component library</span>
+              <span className="section-eyebrow aqua">Component library</span>
               <h2>Primitives that hold up under real product pressure.</h2>
               <p>
                 Every screen composes from the same small set of documented
@@ -719,17 +903,15 @@ function Landing() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <span className="section-eyebrow">Design principles</span>
+            <span className="section-eyebrow amber">Design principles</span>
             <h2>Built for the people who ship the admin.</h2>
           </div>
-          <div className="testimonial-grid">
-            {principles.map((item) => (
-              <article className="testimonial" key={item.title}>
-                <span className={`feature-icon ${["primary", "violet", "aqua"][item.tone - 1]}`}>
-                  <Check size={19} />
-                </span>
-                <h3 style={{ margin: "18px 0 10px", fontSize: "1rem" }}>{item.title}</h3>
-                <p style={{ fontSize: "0.8125rem", lineHeight: 1.7 }}>{item.text}</p>
+          <div className="principle-grid">
+            {principles.map((item, index) => (
+              <article className={cx("principle-card", `tone-${item.tone}`)} key={item.title}>
+                <span className="principle-index">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </article>
             ))}
           </div>
@@ -740,7 +922,7 @@ function Landing() {
       <section className="section section-tinted" id="pricing">
         <div className="container">
           <div className="section-head">
-            <span className="section-eyebrow">Pricing</span>
+            <span className="section-eyebrow coral">Pricing</span>
             <h2>Simple plans for every stage.</h2>
             <p>
               Demo pricing shown for presentation purposes. Final licensing
@@ -750,7 +932,7 @@ function Landing() {
           <div className="pricing-grid">
             {plans.map((plan) => (
               <article className={cx("price-card", plan.featured && "featured")} key={plan.name}>
-                {plan.featured ? <span className="price-badge">Most popular</span> : null}
+                {plan.featured ? <span className="price-badge">Recommended</span> : null}
                 <h3>{plan.name}</h3>
                 <p className="price-text">{plan.text}</p>
                 <div className="price-amount">
@@ -795,11 +977,16 @@ function Landing() {
                   className="faq-question"
                   onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
                   aria-expanded={openFaq === index}
+                  aria-controls={`faq-answer-${index}`}
                 >
                   {faq.q}
                   <ChevronDown size={17} />
                 </button>
-                {openFaq === index ? <p className="faq-answer">{faq.a}</p> : null}
+                {openFaq === index ? (
+                  <p className="faq-answer" id={`faq-answer-${index}`}>
+                    {faq.a}
+                  </p>
+                ) : null}
               </div>
             ))}
           </div>
@@ -810,7 +997,7 @@ function Landing() {
       <section className="final-cta">
         <div className="container">
           <div className="final-cta-card">
-            <div className="final-cta-orb" />
+            <div className="final-cta-orb" aria-hidden="true" />
             <span className="hero-badge">
               <Sparkles size={13} /> Ready when you are
             </span>

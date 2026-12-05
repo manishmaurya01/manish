@@ -10,17 +10,17 @@ import {
 const STORAGE_KEY = "nexora-theme";
 
 export const ACCENTS = [
-  { name: "Electric Blue", value: "#367efd" },
-  { name: "Violet", value: "#8b5cf6" },
-  { name: "Aqua", value: "#20beb8" },
-  { name: "Sky", value: "#3d9df6" },
-  { name: "Amber", value: "#e79b21" },
-  { name: "Coral", value: "#e85d5a" },
+  { name: "Indigo", value: "#4f6df5" },
+  { name: "Violet", value: "#7c5cff" },
+  { name: "Emerald", value: "#14b8a6" },
+  { name: "Sky", value: "#38bdf8" },
+  { name: "Amber", value: "#f59e0b" },
+  { name: "Rose", value: "#fb7185" },
 ];
 
 const defaultSettings = {
   mode: "light",
-  primary: "#367efd",
+  primary: "#4f6df5",
   sidebarCollapsed: false,
   sidebarPosition: "left",
   width: "fluid",
@@ -29,11 +29,25 @@ const defaultSettings = {
 
 const ThemeContext = createContext(null);
 
+const LEGACY_ACCENTS = {
+  "#367efd": "#4f6df5",
+  "#8b5cf6": "#7c5cff",
+  "#20beb8": "#14b8a6",
+  "#3d9df6": "#38bdf8",
+  "#e79b21": "#f59e0b",
+  "#e85d5a": "#fb7185",
+};
+
 function readSettings() {
   if (typeof window === "undefined") return defaultSettings;
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    return stored ? { ...defaultSettings, ...stored } : defaultSettings;
+    if (!stored) return defaultSettings;
+    return {
+      ...defaultSettings,
+      ...stored,
+      primary: LEGACY_ACCENTS[stored.primary] || stored.primary || defaultSettings.primary,
+    };
   } catch {
     return defaultSettings;
   }

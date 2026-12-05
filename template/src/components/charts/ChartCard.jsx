@@ -4,36 +4,56 @@ import { cx } from "../../utils/cx";
 import "./chartSetup";
 
 export const chartColors = [
-  "#367efd",
-  "#8b5cf6",
-  "#20beb8",
-  "#de81f3",
-  "#f5a623",
-  "#ef6461",
-  "#6bcbfd",
+  "#4f6df5",
+  "#7c5cff",
+  "#14b8a6",
+  "#fb7185",
+  "#f59e0b",
+  "#38bdf8",
+  "#84cc16",
+  "#e879f9",
 ];
 
-export const tooltipStyles = {
-  backgroundColor: "#101636",
-  titleColor: "#ffffff",
-  bodyColor: "#c9d3e8",
-  borderColor: "rgba(255,255,255,0.08)",
-  borderWidth: 1,
-  padding: 11,
-  cornerRadius: 9,
-  displayColors: true,
-  boxPadding: 4,
-  titleFont: { size: 11, weight: "700" },
-  bodyFont: { size: 11 },
-};
+function cssVar(name, fallback) {
+  if (typeof window === "undefined") return fallback;
+  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return value || fallback;
+}
+
+export function getChartTheme() {
+  const dark = typeof document !== "undefined" && document.documentElement.dataset.theme === "dark";
+  const muted = cssVar("--muted", dark ? "#95a1bd" : "#7a87a3");
+  const grid = dark ? "rgba(148, 163, 184, 0.14)" : "rgba(122, 135, 163, 0.14)";
+  const tooltipBg = dark ? "#182245" : "#12183a";
+  const tooltipBorder = dark ? "rgba(148,163,184,0.18)" : "rgba(255,255,255,0.08)";
+  return { dark, muted, grid, tooltipBg, tooltipBorder };
+}
+
+export function tooltipStyles() {
+  const theme = getChartTheme();
+  return {
+    backgroundColor: theme.tooltipBg,
+    titleColor: "#ffffff",
+    bodyColor: "#dbe4ff",
+    borderColor: theme.tooltipBorder,
+    borderWidth: 1,
+    padding: 12,
+    cornerRadius: 10,
+    displayColors: true,
+    boxPadding: 4,
+    titleFont: { size: 11, weight: "700" },
+    bodyFont: { size: 11 },
+  };
+}
 
 export function axisOptions({ currency = false, horizontal = false } = {}) {
+  const theme = getChartTheme();
   const valueAxis = {
     beginAtZero: true,
     border: { display: false },
-    grid: { color: "rgba(135,145,168,0.14)", drawTicks: false },
+    grid: { color: theme.grid, drawTicks: false },
     ticks: {
-      color: "#8791a8",
+      color: theme.muted,
       padding: 8,
       maxTicksLimit: 6,
       callback: currency ? (value) => `$${value}k` : undefined,
@@ -42,7 +62,7 @@ export function axisOptions({ currency = false, horizontal = false } = {}) {
   const categoryAxis = {
     border: { display: false },
     grid: { display: false },
-    ticks: { color: "#8791a8", padding: 6, maxRotation: 0 },
+    ticks: { color: theme.muted, padding: 6, maxRotation: 0 },
   };
   return horizontal
     ? { x: valueAxis, y: categoryAxis }
@@ -50,6 +70,7 @@ export function axisOptions({ currency = false, horizontal = false } = {}) {
 }
 
 export function baseOptions(type, overrides = {}) {
+  const theme = getChartTheme();
   const radial = ["doughnut", "pie", "polarArea", "radar"].includes(type);
   const base = {
     responsive: true,
@@ -59,7 +80,7 @@ export function baseOptions(type, overrides = {}) {
       legend: {
         display: false,
         labels: {
-          color: "#8791a8",
+          color: theme.muted,
           usePointStyle: true,
           pointStyle: "circle",
           boxWidth: 7,
@@ -68,7 +89,7 @@ export function baseOptions(type, overrides = {}) {
           font: { size: 11, weight: "600" },
         },
       },
-      tooltip: tooltipStyles,
+      tooltip: tooltipStyles(),
     },
     ...(radial ? {} : { scales: axisOptions() }),
   };

@@ -1,5 +1,14 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Globe, Lock, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Globe,
+  Lock,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -13,7 +22,15 @@ const schema = z.object({
   remember: z.boolean().optional(),
 });
 
+const demoFlows = [
+  { to: "/forgot-password", label: "Forgot password" },
+  { to: "/reset-password", label: "Reset password" },
+  { to: "/verify-email", label: "Verify email" },
+  { to: "/lock-screen", label: "Lock screen" },
+];
+
 export default function Login() {
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -24,16 +41,25 @@ export default function Login() {
   });
 
   async function onSubmit(values) {
-    await new Promise((resolve) => setTimeout(resolve, 650));
-    showToast.success("Welcome back", {
+    const toastId = showToast.loading("Signing you in…", {
+      description: "Checking your demo credentials.",
+    });
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    showToast.update(toastId, "success", "Welcome back", {
       description: `Signed in as ${values.email} (demo).`,
+    });
+  }
+
+  function handleDemoProvider(provider) {
+    showToast.info(`${provider} sign-in is demo only`, {
+      description: "No OAuth provider is connected in this template.",
     });
   }
 
   return (
     <AuthShell
       title="Sign in to NEXORA"
-      subtitle="Use the pre-filled demo credentials or enter your own email."
+      subtitle="Use the pre-filled demo credentials or enter your own email to preview the flow."
       footer={
         <p>
           New here? <Link to="/register">Create an account</Link>
@@ -43,13 +69,14 @@ export default function Login() {
       <form className="auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <FormField label="Email address" htmlFor="email" error={errors.email?.message}>
           <div className="input-icon-wrap">
-            <Mail size={15} />
+            <Mail size={15} aria-hidden="true" />
             <input
               id="email"
               type="email"
               className={`input ${errors.email ? "error" : ""}`}
               placeholder="you@company.com"
               autoComplete="email"
+              aria-invalid={errors.email ? "true" : undefined}
               {...register("email")}
             />
           </div>
@@ -57,19 +84,33 @@ export default function Login() {
 
         <FormField label="Password" htmlFor="password" error={errors.password?.message}>
           <div className="input-icon-wrap">
-            <Lock size={15} />
+            <Lock size={15} aria-hidden="true" />
             <input
               id="password"
-              type="password"
-              className={`input ${errors.password ? "error" : ""}`}
-              placeholder="••••••••"
+              type={showPassword ? "text" : "password"}
+              className={`input has-suffix ${errors.password ? "error" : ""}`}
+              placeholder="Enter your password"
               autoComplete="current-password"
+              aria-invalid={errors.password ? "true" : undefined}
               {...register("password")}
             />
+            <button
+              type="button"
+              className="auth-field-action"
+              onClick={() => setShowPassword((value) => !value)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+            >
+              {showPassword ? (
+                <EyeOff size={16} aria-hidden="true" />
+              ) : (
+                <Eye size={16} aria-hidden="true" />
+              )}
+            </button>
           </div>
         </FormField>
 
-        <div className="row-between">
+        <div className="row-between auth-options">
           <label className="check">
             <input type="checkbox" {...register("remember")} /> Remember me
           </label>
@@ -79,7 +120,16 @@ export default function Login() {
         </div>
 
         <button type="submit" className="btn btn-block btn-lg" disabled={isSubmitting}>
-          {isSubmitting ? <span className="spinner light" /> : "Sign in"}
+          {isSubmitting ? (
+            <>
+              <span className="spinner light" aria-hidden="true" />
+              Signing in…
+            </>
+          ) : (
+            <>
+              Sign in <ArrowRight size={16} aria-hidden="true" />
+            </>
+          )}
         </button>
 
         <div className="auth-divider">
@@ -87,16 +137,43 @@ export default function Login() {
         </div>
 
         <div className="auth-social">
-          <button type="button" className="btn btn-outline w-full" onClick={() => showToast.info("Demo only", { description: "OAuth is not connected in this template." })}>
-            <Globe size={16} /> Single sign-on
+          <button
+            type="button"
+            className="btn btn-outline w-full"
+            onClick={() => handleDemoProvider("Single sign-on")}
+          >
+            <Globe size={16} aria-hidden="true" /> Single sign-on
           </button>
-          <button type="button" className="btn btn-outline w-full" onClick={() => showToast.info("Demo only", { description: "OAuth is not connected in this template." })}>
-            <span className="google-g">G</span> Google
+          <button
+            type="button"
+            className="btn btn-outline w-full"
+            onClick={() => handleDemoProvider("Google")}
+          >
+            <span className="google-g" aria-hidden="true">
+              G
+            </span>
+            Google
           </button>
         </div>
 
         <p className="auth-hint">
           <strong>Demo credentials:</strong> manish@nexora.io / nexora2026
+        </p>
+
+        <nav className="auth-quick-links" aria-label="Other authentication screens">
+          <span>Preview demo screens</span>
+          <div>
+            {demoFlows.map((flow) => (
+              <Link key={flow.to} to={flow.to}>
+                {flow.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+
+        <p className="auth-demo-note">
+          <ShieldCheck size={14} aria-hidden="true" /> Demo only — nothing is
+          saved and no real sign-in happens.
         </p>
       </form>
     </AuthShell>

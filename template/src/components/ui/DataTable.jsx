@@ -11,6 +11,8 @@ import {
 import Pagination from "./Pagination";
 import { cx } from "../../utils/cx";
 
+const DEFAULT_PAGE_SIZE_OPTIONS = [10, 20, 50, 100];
+
 function cellValue(row, key) {
   const value = row[key];
   if (value === null || value === undefined) return "";
@@ -42,7 +44,9 @@ export default function DataTable({
   searchPlaceholder = "Search…",
   searchKeys,
   filters = [],
-  pageSize = 8,
+  pageSize: initialPageSize = 10,
+  pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
+  onPageSizeChange,
   selectable = false,
   bulkActions,
   toolbar,
@@ -53,6 +57,7 @@ export default function DataTable({
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState(initialSort);
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(initialPageSize);
   const [selected, setSelected] = useState([]);
   const [filterValues, setFilterValues] = useState(() =>
     Object.fromEntries(filters.map((filter) => [filter.key, "all"])),
@@ -89,12 +94,20 @@ export default function DataTable({
     );
   }, [filtered, sort]);
 
-  const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
-  const safePage = Math.min(page, totalPages);
-  const pageRows = sorted.slice((safePage - 1) * pageSize, safePage * pageSize);
+  const activePageSize =
+    Number.isFinite(Number(pageSize)) && Number(pageSize) > 0
+      ? Math.floor(Number(pageSize))
+      : DEFAULT_PAGE_SIZE_OPTIONS[0];
+  const totalPages = Math.max(1, Math.ceil(sorted.length / activePageSize));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const pageRows = sorted.slice(
+    (safePage - 1) * activePageSize,
+    safePage * activePageSize,
+  );
   const pageIds = pageRows.map((row) => row[keyField]);
   const allOnPageSelected =
     pageIds.length > 0 && pageIds.every((id) => selected.includes(id));
+  const someOnPageSelected = pageIds.some((id) => selected.includes(id));
 
   const selectedRows = rows.filter((row) => selected.includes(row[keyField]));
 
@@ -124,6 +137,17 @@ export default function DataTable({
         ? current.filter((id) => !pageIds.includes(id))
         : [...new Set([...current, ...pageIds])],
     );
+  }
+
+  function changePageSize(nextSize) {
+    const numericSize = Number(nextSize);
+    if (!Number.isFinite(numericSize) || numericSize <= 0) return;
+    const normalizedSize = Math.floor(numericSize);
+    setPageSize(normalizedSize);
+    setPage(1);
+    if (typeof onPageSizeChange === "function") {
+      onPageSizeChange(normalizedSize);
+    }
   }
 
   function exportCsv() {
@@ -169,6 +193,19 @@ export default function DataTable({
     win.document.close();
     win.print();
   }
+
+  const hasActiveFilters =
+    deferredQuery.trim().length > 0 ||
+    filters.some((filter) => {
+      const value = filterValues[filter.key];
+      return Boolean(value) && value !== "all";
+    });
+  const hasRows = rows.length > 0;
+  const emptyMessage = hasRows ? emptyText : "No data available.";
+  const emptyHint =
+    hasRows && hasActiveFilters
+      ? "Try adjusting your search or filters."
+      : null;
 
   return (
     <div>
@@ -248,6 +285,12 @@ export default function DataTable({
                   <input
                     type="checkbox"
                     checked={allOnPageSelected}
+                    ref={(node) => {
+                      if (node) {
+                        node.indeterminate =
+                          someOnPageSelected && !allOnPageSelected;
+                      }
+                    }}
                     onChange={toggleAll}
                     aria-label="Select all rows on this page"
                     style={{ accentColor: "var(--primary)" }}
@@ -292,8 +335,14 @@ export default function DataTable({
                 <td
                   className="table-empty"
                   colSpan={columns.length + (selectable ? 1 : 0)}
+                  role="status"
                 >
-                  {emptyText}
+                  <span className="table-empty-title">{emptyMessage}</span>
+                  {emptyHint ? (
+                    <span className="table-empty-hint muted text-xs">
+                      {emptyHint}
+                    </span>
+                  ) : null}
                 </td>
               </tr>
             ) : (
@@ -331,15 +380,18 @@ export default function DataTable({
       </div>
 
       <div className="table-footer">
-        <span className="muted text-xs">
-          {sorted.length === 0
-            ? "0 records"
-            : `Showing ${(safePage - 1) * pageSize + 1}–${Math.min(
-                safePage * pageSize,
-                sorted.length,
-              )} of ${sorted.length}`}
-        </span>
-        <Pagination page={safePage} totalPages={totalPages} onChange={setPage} />
+        <Pagination
+          page={safePage}
+          totalPages={totalPages}
+          onChange={setPage}
+          pageSize={activePageSize}
+          totalRows={sorted.length}
+          onPageSizeChange={changePageSize}
+          pageSizeOptions={pageSizeOptions}
+          showSummary
+          showPageSize
+          className="table-pagination"
+        />
       </div>
     </div>
   );

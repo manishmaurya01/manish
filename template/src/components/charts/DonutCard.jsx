@@ -33,7 +33,7 @@ export default function DonutCard({
     cutout,
     plugins: {
       legend: { display: false },
-      tooltip: tooltipStyles,
+      tooltip: tooltipStyles(),
     },
   };
 
