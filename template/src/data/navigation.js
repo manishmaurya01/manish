@@ -56,6 +56,8 @@ import {
   ScanFace,
   FileQuestion,
   ServerCrash,
+  Landmark,
+  Send,
 } from "lucide-react";
 
 export const navigationGroups = [
@@ -122,6 +124,10 @@ export const navigationGroups = [
       { label: "Invoices", path: "/finance/invoices", icon: FileText },
       { label: "Expenses", path: "/finance/expenses", icon: Receipt },
       { label: "Reports", path: "/finance/reports", icon: BarChart3 },
+      { label: "Wallets", path: "/finance/wallets", icon: Wallet },
+      { label: "Cards", path: "/finance/cards", icon: CreditCard },
+      { label: "Loans", path: "/finance/loans", icon: Landmark },
+      { label: "UPI Payments", path: "/finance/upi", icon: Send },
     ],
   },
   {
@@ -224,6 +230,10 @@ export const pageTitles = {
   "/finance/invoices": "Invoices",
   "/finance/expenses": "Expenses",
   "/finance/reports": "Reports",
+  "/finance/wallets": "Wallets",
+  "/finance/cards": "Cards",
+  "/finance/loans": "Loans",
+  "/finance/upi": "UPI Payments",
   "/projects": "Projects",
   "/projects/tasks": "Task Board",
   "/projects/team": "Team Members",

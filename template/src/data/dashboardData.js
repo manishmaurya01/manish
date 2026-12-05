@@ -609,3 +609,41 @@ export const portfolioExtras = {
   ],
 };
 
+/* Finance module data — wallets, bank accounts, cards, loans (LOS/LMS) and UPI payments. */
+export const wallets = [
+  { id: "WAL-001", name: "Main Wallet", provider: "Nexora Pay", type: "Business", balance: 84240, change: "+4.2%", tone: "primary", lastSynced: "2 min ago" },
+  { id: "WAL-002", name: "Expense Wallet", provider: "Nexora Pay", type: "Operating", balance: 12640, change: "-1.8%", tone: "violet", lastSynced: "5 min ago" },
+  { id: "WAL-003", name: "Tax Reserve", provider: "Wise", type: "Savings", balance: 94800, change: "+0.6%", tone: "aqua", lastSynced: "12 min ago" },
+  { id: "WAL-004", name: "Payroll Wallet", provider: "Nexora Pay", type: "Payroll", balance: 48620, change: "+9.4%", tone: "amber", lastSynced: "18 min ago" },
+];
+
+export const bankAccounts = [
+  { id: "ACC-001", name: "Operating Account", bank: "Mercury", account: "•••• 4821", balance: 842400, change: "+4.2%", tone: "primary" },
+  { id: "ACC-002", name: "Reserve Account", bank: "JPMorgan", account: "•••• 7712", balance: 486200, change: "+1.8%", tone: "violet" },
+  { id: "ACC-003", name: "Payout Clearing", bank: "Stripe Treasury", account: "•••• 0934", balance: 128640, change: "+9.4%", tone: "aqua" },
+  { id: "ACC-004", name: "Tax Reserve", bank: "Wise", account: "•••• 1109", balance: 39240, change: "+0.6%", tone: "amber" },
+];
+
+export const cards = [
+  { id: "CRD-001", name: "Corporate Visa", last4: "4242", holder: "Nexora Inc.", type: "Corporate", limit: 50000, spent: 18420, available: 31580, status: "Active", tone: "violet" },
+  { id: "CRD-002", name: "Ops Mastercard", last4: "8841", holder: "Jamie Park", type: "Business", limit: 25000, spent: 9260, available: 15740, status: "Active", tone: "aqua" },
+  { id: "CRD-003", name: "Virtual Visa", last4: "1009", holder: "Finance Team", type: "Virtual", limit: 10000, spent: 2140, available: 7860, status: "Active", tone: "primary" },
+  { id: "CRD-004", name: "Travel Card", last4: "7720", holder: "Demi Wilkinson", type: "Prepaid", limit: 5000, spent: 3200, available: 1800, status: "Blocked", tone: "coral" },
+];
+
+export const loans = [
+  { id: "LON-001", applicant: "Acme Corporation", type: "Term Loan", amount: 250000, status: "Approved", stage: "Disbursed", interest: "10.5%", tenure: "24 months", emi: 11600, tone: "success" },
+  { id: "LON-002", applicant: "Northwind Traders", type: "Working Capital", amount: 120000, status: "Pending", stage: "Underwriting", interest: "11.2%", tenure: "18 months", emi: 6950, tone: "warning" },
+  { id: "LON-003", applicant: "Lumen Labs", type: "Equipment Loan", amount: 85000, status: "In Review", stage: "Document Verification", interest: "9.8%", tenure: "36 months", emi: 2740, tone: "info" },
+  { id: "LON-004", applicant: "Orbit Systems", type: "Line of Credit", amount: 150000, status: "Active", stage: "Repayment", interest: "12.0%", tenure: "60 months", emi: 3340, tone: "primary" },
+];
+
+export const upiPayments = [
+  { id: "UPI-001", customer: "Ravi Sharma", vpa: "ravi@okhdfcbank", amount: 2400, method: "GPay", status: "Completed", date: "Dec 04, 2026", time: "09:42", tone: "success" },
+  { id: "UPI-002", customer: "Priya Mehta", vpa: "priya@ybl", amount: 1850, method: "PhonePe", status: "Completed", date: "Dec 04, 2026", time: "09:28", tone: "success" },
+  { id: "UPI-003", customer: "Amit Singh", vpa: "amit@axisbank", amount: 5600, method: "GPay", status: "Pending", date: "Dec 04, 2026", time: "09:14", tone: "warning" },
+  { id: "UPI-004", customer: "Sneha Reddy", vpa: "sneha@icici", amount: 3200, method: "PhonePe", status: "Failed", date: "Dec 03, 2026", time: "18:56", tone: "danger" },
+  { id: "UPI-005", customer: "Kiran Patel", vpa: "kiran@sbi", amount: 7200, method: "GPay", status: "Completed", date: "Dec 03, 2026", time: "16:40", tone: "success" },
+  { id: "UPI-006", customer: "Anjali Verma", vpa: "anjali@paytm", amount: 1500, method: "PhonePe", status: "Completed", date: "Dec 03, 2026", time: "14:22", tone: "success" },
+];
+

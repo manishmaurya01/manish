@@ -39,6 +39,10 @@ import Payments from "./pages/finance/Payments";
 import Invoices from "./pages/finance/Invoices";
 import Expenses from "./pages/finance/Expenses";
 import Reports from "./pages/finance/Reports";
+import Wallets from "./pages/finance/Wallets";
+import FinanceCards from "./pages/finance/Cards";
+import Loans from "./pages/finance/Loans";
+import UpiPayments from "./pages/finance/UpiPayments";
 
 import ProjectList from "./pages/projects/ProjectList";
 import Tasks from "./pages/projects/Tasks";
@@ -142,6 +146,10 @@ export default function App() {
           <Route path="invoices" element={<Invoices />} />
           <Route path="expenses" element={<Expenses />} />
           <Route path="reports" element={<Reports />} />
+          <Route path="wallets" element={<Wallets />} />
+          <Route path="cards" element={<FinanceCards />} />
+          <Route path="loans" element={<Loans />} />
+          <Route path="upi" element={<UpiPayments />} />
         </Route>
 
         <Route path="/projects" element={<AdminLayout />}>
